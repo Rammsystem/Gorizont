@@ -1,4 +1,10 @@
 {
+  "TempleApollo": {
+    "sort_key": "20261209_TempleApollo",
+    "img_id": "TempleApollo",
+    "url": "https://www.bing.com/th/id/OHR.TempleApollo_EN-GB0738233131_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.TempleApollo_EN-GB0738233131_1920x1080.jpg"
+  },
   "PearlHarborFlag": {
     "sort_key": "20261207_PearlHarborFlag",
     "img_id": "PearlHarborFlag",
@@ -110,8 +116,8 @@
   "CairngormsSquirrel": {
     "sort_key": "20261123_CairngormsSquirrel",
     "img_id": "CairngormsSquirrel",
-    "url": "https://www.bing.com/th/id/OHR.CairngormsSquirrel_EN-GB7505295031_UHD.jpg",
-    "preview": "https://www.bing.com/th/id/OHR.CairngormsSquirrel_EN-GB7505295031_1920x1080.jpg"
+    "url": "https://www.bing.com/th/id/OHR.CairngormsSquirrel_EN-US7053432564_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.CairngormsSquirrel_EN-US7053432564_1920x1080.jpg"
   },
   "GreenIceberg": {
     "sort_key": "20261122_GreenIceberg",
