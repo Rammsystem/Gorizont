@@ -1,4 +1,10 @@
 {
+  "CheshireDeer": {
+    "sort_key": "20261210_CheshireDeer",
+    "img_id": "CheshireDeer",
+    "url": "https://www.bing.com/th/id/OHR.CheshireDeer_EN-GB5784541522_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.CheshireDeer_EN-GB5784541522_1920x1080.jpg"
+  },
   "TempleApollo": {
     "sort_key": "20261209_TempleApollo",
     "img_id": "TempleApollo",
@@ -110,8 +116,8 @@
   "SunsetPoint": {
     "sort_key": "20261124_SunsetPoint",
     "img_id": "SunsetPoint",
-    "url": "https://www.bing.com/th/id/OHR.SunsetPoint_EN-GB6418180336_UHD.jpg",
-    "preview": "https://www.bing.com/th/id/OHR.SunsetPoint_EN-GB6418180336_1920x1080.jpg"
+    "url": "https://www.bing.com/th/id/OHR.SunsetPoint_EN-US0827880440_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.SunsetPoint_EN-US0827880440_1920x1080.jpg"
   },
   "CairngormsSquirrel": {
     "sort_key": "20261123_CairngormsSquirrel",
