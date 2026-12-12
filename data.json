@@ -1,4 +1,10 @@
 {
+  "PoinsettiaSparkle": {
+    "sort_key": "20261212_PoinsettiaSparkle",
+    "img_id": "PoinsettiaSparkle",
+    "url": "https://www.bing.com/th/id/OHR.PoinsettiaSparkle_EN-GB5331787987_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.PoinsettiaSparkle_EN-GB5331787987_1920x1080.jpg"
+  },
   "ChoptaTrek": {
     "sort_key": "20261210_ChoptaTrek",
     "img_id": "ChoptaTrek",
@@ -110,8 +116,8 @@
   "FaceCanyon": {
     "sort_key": "20261126_FaceCanyon",
     "img_id": "FaceCanyon",
-    "url": "https://www.bing.com/th/id/OHR.FaceCanyon_EN-GB5580459617_UHD.jpg",
-    "preview": "https://www.bing.com/th/id/OHR.FaceCanyon_EN-GB5580459617_1920x1080.jpg"
+    "url": "https://www.bing.com/th/id/OHR.FaceCanyon_EN-US6254374163_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.FaceCanyon_EN-US6254374163_1920x1080.jpg"
   },
   "RFHilo": {
     "sort_key": "20261125_RFHilo",
