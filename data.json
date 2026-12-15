@@ -1,4 +1,10 @@
 {
+  "BlackForest": {
+    "sort_key": "20261215_BlackForest",
+    "img_id": "BlackForest",
+    "url": "https://www.bing.com/th/id/OHR.BlackForest_EN-GB4434009711_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.BlackForest_EN-GB4434009711_1920x1080.jpg"
+  },
   "CarduelisFlammea": {
     "sort_key": "20261213_CarduelisFlammea",
     "img_id": "CarduelisFlammea",
@@ -104,8 +110,8 @@
   "QuiraingSkye": {
     "sort_key": "20261129_QuiraingSkye",
     "img_id": "QuiraingSkye",
-    "url": "https://www.bing.com/th/id/OHR.QuiraingSkye_EN-GB0968932187_UHD.jpg",
-    "preview": "https://www.bing.com/th/id/OHR.QuiraingSkye_EN-GB0968932187_1920x1080.jpg"
+    "url": "https://www.bing.com/th/id/OHR.QuiraingSkye_EN-US6751305839_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.QuiraingSkye_EN-US6751305839_1920x1080.jpg"
   },
   "SommaroyBridge": {
     "sort_key": "20261128_SommaroyBridge",
