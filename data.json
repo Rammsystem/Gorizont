@@ -1,4 +1,10 @@
 {
+  "Pokljuka": {
+    "sort_key": "20261216_Pokljuka",
+    "img_id": "Pokljuka",
+    "url": "https://www.bing.com/th/id/OHR.Pokljuka_EN-GB4286241229_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.Pokljuka_EN-GB4286241229_1920x1080.jpg"
+  },
   "BlackForest": {
     "sort_key": "20261215_BlackForest",
     "img_id": "BlackForest",
@@ -110,8 +116,8 @@
   "EmperorAntarctica": {
     "sort_key": "20261130_EmperorAntarctica",
     "img_id": "EmperorAntarctica",
-    "url": "https://www.bing.com/th/id/OHR.EmperorAntarctica_EN-GB9528770369_UHD.jpg",
-    "preview": "https://www.bing.com/th/id/OHR.EmperorAntarctica_EN-GB9528770369_1920x1080.jpg"
+    "url": "https://www.bing.com/th/id/OHR.EmperorAntarctica_EN-US6872270978_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.EmperorAntarctica_EN-US6872270978_1920x1080.jpg"
   },
   "QuiraingSkye": {
     "sort_key": "20261129_QuiraingSkye",
