@@ -2,229 +2,671 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Личный архив Bing Wallpaper UHD">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="description"
+        content="Горизонт — коллекция ежедневных обоев Bing в высоком разрешении 4K UHD."
+    >
+
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <title>Горизонт | Архив Bing</title>
     <meta name="referrer" content="no-referrer">
+
+    <meta
+        name="theme-color"
+        content="#f5f5f7"
+        media="(prefers-color-scheme: light)"
+    >
+
+    <meta
+        name="theme-color"
+        content="#000000"
+        media="(prefers-color-scheme: dark)"
+    >
+
+    <title>Горизонт | Архив Bing</title>
+
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="canonical" href="https://gorizont.isvii.ru/">
+
+    <link
+        rel="canonical"
+        href="https://gorizont.isvii.ru/"
+    >
+
+    <!-- Предварительное соединение с серверами изображений -->
+
+    <link rel="preconnect" href="https://tse1.mm.bing.net">
+    <link rel="preconnect" href="https://tse2.mm.bing.net">
+
     <link rel="dns-prefetch" href="https://www.bing.com">
-    <link rel="preconnect" href="https://www.bing.com">
-    <link rel="preload" href="data.json" as="fetch" crossorigin="anonymous">
+
+    <!-- Предварительная загрузка архива -->
+
+    <link
+        rel="preload"
+        href="data.json"
+        as="fetch"
+        crossorigin="anonymous"
+    >
+
+    <!-- Open Graph -->
 
     <meta property="og:title" content="Горизонт | Архив Bing">
-    <meta property="og:description" content="Коллекция лучших обоев Bing в формате UHD.">
+
+    <meta
+        property="og:description"
+        content="Коллекция лучших обоев Bing в формате UHD."
+    >
+
     <meta property="og:url" content="https://gorizont.isvii.ru/">
-    <meta property="og:image" content="https://gorizont.isvii.ru/favicon.png">
+
+    <meta
+        property="og:image"
+        content="https://gorizont.isvii.ru/favicon.png"
+    >
+
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Горизонт">
+
+    <meta name="twitter:card" content="summary">
 
     <style>
+        /* ==========================================
+           ОСНОВНЫЕ ПЕРЕМЕННЫЕ
+           ========================================== */
+
         :root {
             color-scheme: light dark;
+
             --bg: #f5f5f7;
             --surface: #e8e8ed;
+
             --text: #1d1d1f;
-            --muted: #6e6e73;
+            --muted: #626268;
+
             --accent: #0071e3;
-            --accent-hover: #0077ed;
+
+            --button-bg: #006bd6;
+            --button-hover: #0062c5;
+            --button-fg: #fff;
+
             --ctl-bg: rgba(60, 60, 67, 0.12);
-            --ctl-bg-hover: rgba(60, 60, 67, 0.2);
+            --ctl-bg-hover: rgba(60, 60, 67, 0.20);
             --ctl-fg: #1d1d1f;
-            --shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+
+            --backdrop: rgba(245, 245, 247, 0.88);
+
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.17);
+
             --gap: 20px;
             --pad: clamp(16px, 3vw, 44px);
             --radius: 18px;
+
             --spring: cubic-bezier(0.32, 0.72, 0, 1);
         }
+
+        /* ==========================================
+           ТЁМНАЯ ТЕМА
+           ========================================== */
 
         @media (prefers-color-scheme: dark) {
             :root {
                 --bg: #000;
                 --surface: #1c1c1e;
+
                 --text: #f5f5f7;
-                --muted: #86868b;
+                --muted: #a1a1a6;
+
                 --accent: #2997ff;
-                --accent-hover: #4aa8ff;
+
+                --button-bg: #2997ff;
+                --button-hover: #4aa8ff;
+                --button-fg: #071421;
+
                 --ctl-bg: rgba(120, 120, 128, 0.32);
                 --ctl-bg-hover: rgba(120, 120, 128, 0.48);
                 --ctl-fg: #f5f5f7;
-                --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+                --backdrop: rgba(0, 0, 0, 0.85);
+
+                --shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
             }
         }
 
-        * { box-sizing: border-box; }
+        /* ==========================================
+           БАЗОВЫЕ СТИЛИ
+           ========================================== */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
 
         html {
+            background: var(--bg);
+
             scrollbar-gutter: stable;
+
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            background: var(--bg);
         }
 
         body {
             min-height: 100vh;
+            min-height: 100dvh;
+
             margin: 0;
-            padding: 0 var(--pad) var(--pad);
+
+            padding:
+                0
+                max(var(--pad), env(safe-area-inset-right))
+                max(var(--pad), env(safe-area-inset-bottom))
+                max(var(--pad), env(safe-area-inset-left));
+
             color: var(--text);
             background: var(--bg);
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "SF Pro Display",
+                "SF Pro Text",
+                "Helvetica Neue",
+                "Segoe UI",
+                system-ui,
+                sans-serif;
         }
 
-        .top { padding: clamp(28px, 4vw, 56px) 0 clamp(20px, 2.5vw, 32px); }
+        html.viewer-open,
+        html.viewer-open body {
+            overflow: hidden;
+            overscroll-behavior: none;
+        }
+
+        button {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        button[hidden],
+        [hidden] {
+            display: none !important;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        /* ==========================================
+           ЗАГОЛОВОК
+           ========================================== */
+
+        .top {
+            padding-top: max(
+                clamp(28px, 4vw, 56px),
+                env(safe-area-inset-top)
+            );
+
+            padding-bottom: clamp(20px, 2.5vw, 32px);
+        }
 
         h1 {
             margin: 0;
+
             font-size: clamp(40px, 6vw, 64px);
             font-weight: 700;
             line-height: 1.05;
             letter-spacing: -0.035em;
         }
 
+        /* ==========================================
+           СЕТКА ГАЛЕРЕИ
+           ========================================== */
+
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+
+            grid-template-columns:
+                repeat(
+                    auto-fill,
+                    minmax(min(100%, 340px), 1fr)
+                );
+
             gap: var(--gap);
         }
 
-        .card {
-            position: relative;
+        .gallery-sentinel {
+            grid-column: 1 / -1;
+
+            width: 100%;
+            height: 1px;
+
+            pointer-events: none;
+        }
+
+        /* ==========================================
+           ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА
+           ========================================== */
+
+        .skeleton {
             width: 100%;
             aspect-ratio: 16 / 9;
+
+            border-radius: var(--radius);
+
+            background: var(--surface);
+
+            animation:
+                skeleton-pulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes skeleton-pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.55;
+            }
+        }
+
+        /* ==========================================
+           КАРТОЧКИ
+           ========================================== */
+
+        .card {
+            position: relative;
+
+            display: block;
+
+            width: 100%;
+            min-width: 0;
+
+            aspect-ratio: 16 / 9;
+
+            margin: 0;
             padding: 0;
+
             overflow: hidden;
+
             border: 0;
             border-radius: var(--radius);
+
             background: var(--surface);
+
+            color: var(--muted);
+
             cursor: pointer;
+
             content-visibility: auto;
-            contain-intrinsic-size: auto 200px;
-            -webkit-tap-highlight-color: transparent;
-            transform: translateZ(0);
-            transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+
+            transition:
+                transform 0.32s var(--spring),
+                box-shadow 0.32s ease;
         }
 
         .card img {
             display: block;
+
             width: 100%;
             height: 100%;
+
             object-fit: cover;
+
             opacity: 0;
-            transition: opacity 0.6s ease;
+
+            user-select: none;
+            -webkit-user-drag: none;
+
+            transition: opacity 0.32s ease-out;
         }
 
-        .card img.loaded { opacity: 1; }
+        .card img.loaded {
+            opacity: 1;
+        }
 
-        @media (hover: hover) {
+        @media (hover: hover) and (pointer: fine) {
             .card:hover {
                 z-index: 1;
-                transform: scale(1.03) translateZ(0);
+
+                transform: scale(1.025);
+
                 box-shadow: var(--shadow);
             }
         }
 
-        .card:active { transform: scale(0.98); transition-duration: 0.15s; }
-
-        html[data-kb] .card:focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 3px;
+        .card:active {
+            transform: scale(0.98);
+            transition-duration: 0.15s;
         }
+
+        /* Состояние недоступной миниатюры */
+
+        .card.error {
+            display: grid;
+            place-items: center;
+        }
+
+        .card.error img {
+            display: none;
+        }
+
+        .card.error::after {
+            content: "Превью недоступно";
+
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* ==========================================
+           СОСТОЯНИЕ АРХИВА
+           ========================================== */
+
+        .status {
+            grid-column: 1 / -1;
+
+            padding: 48px 0;
+
+            color: var(--muted);
+
+            text-align: center;
+        }
+
+        .status p {
+            margin: 0 0 20px;
+        }
+
+        /* ==========================================
+           ПРОСМОТРЩИК
+           ========================================== */
 
         .lightbox {
             position: fixed;
             inset: 0;
-            z-index: 1000;
+
             width: 100%;
             height: 100%;
+            height: 100dvh;
+
             max-width: none;
             max-height: none;
+
             margin: 0;
-            padding: 24px 88px 96px;
+
+            padding:
+                calc(68px + env(safe-area-inset-top))
+                max(
+                    clamp(56px, 6vw, 88px),
+                    env(safe-area-inset-right)
+                )
+                calc(104px + env(safe-area-inset-bottom))
+                max(
+                    clamp(56px, 6vw, 88px),
+                    env(safe-area-inset-left)
+                );
+
+            overflow: hidden;
+
             border: 0;
+
             background: transparent;
             color: var(--text);
+
+            overscroll-behavior: contain;
         }
 
         .lightbox[open] {
             display: grid;
-            grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+
+            grid-template:
+                minmax(0, 1fr) / minmax(0, 1fr);
+
+            animation: viewer-in 0.24s var(--spring);
         }
 
         .lightbox::backdrop {
-            background: rgba(245, 245, 247, 0.86);
-            -webkit-backdrop-filter: blur(40px) saturate(180%);
-            backdrop-filter: blur(40px) saturate(180%);
+            background: var(--backdrop);
+
+            -webkit-backdrop-filter:
+                blur(24px) saturate(145%);
+
+            backdrop-filter:
+                blur(24px) saturate(145%);
         }
 
-        @media (prefers-color-scheme: dark) {
-            .lightbox::backdrop { background: rgba(0, 0, 0, 0.82); }
+        .lightbox[open]::backdrop {
+            animation: backdrop-in 0.24s ease;
         }
 
-        .lightbox img {
+        @keyframes viewer-in {
+            from {
+                opacity: 0;
+                transform: scale(0.985);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes backdrop-in {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ==========================================
+           ОБЛАСТЬ ИЗОБРАЖЕНИЯ
+           ========================================== */
+
+        .image-stage {
+            position: relative;
+
             width: 100%;
             height: 100%;
+
             min-width: 0;
             min-height: 0;
+
+            overflow: hidden;
+        }
+
+        .image-stage img {
+            position: absolute;
+            inset: 0;
+
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
             object-fit: contain;
+
             user-select: none;
             -webkit-user-drag: none;
-            opacity: 0;
-            transition: opacity 0.25s ease;
+        }
+
+        .stage-preview {
+            opacity: 1;
+        }
+
+        .stage-full {
+            opacity: 1;
+        }
+
+        .stage-full.fade-in {
+            animation: image-in 0.24s ease-out;
+        }
+
+        @keyframes image-in {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ==========================================
+           СЧЁТЧИК
+           ========================================== */
+
+        .counter {
+            position: absolute;
+
+            top: calc(
+                28px + env(safe-area-inset-top)
+            );
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            color: var(--muted);
+
+            font-size: 14px;
+            font-weight: 500;
+
+            font-variant-numeric: tabular-nums;
+
+            white-space: nowrap;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* ==========================================
+           КРУГЛЫЕ КНОПКИ
+           ========================================== */
+
+        .close,
+        .nav-btn,
+        .scroll-top {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 44px;
+            height: 44px;
+
+            margin: 0;
+            padding: 0;
+
+            border: 0;
+            border-radius: 50%;
+
+            background: var(--ctl-bg);
+            color: var(--ctl-fg);
+
+            cursor: pointer;
+
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+
+            transition:
+                background-color 0.2s ease,
+                opacity 0.2s ease,
+                transform 0.2s var(--spring);
         }
 
         .close,
         .nav-btn {
             position: absolute;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            margin: 0;
-            padding: 0;
-            border: 0;
-            border-radius: 50%;
-            background: var(--ctl-bg);
-            color: var(--ctl-fg);
-            cursor: pointer;
-            -webkit-backdrop-filter: blur(20px);
-            backdrop-filter: blur(20px);
-            transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s var(--spring);
+            z-index: 3;
         }
 
-        .close { top: 20px; right: 20px; }
-        .nav-btn { top: 50%; margin-top: -20px; }
-        .nav-btn.prev { left: 24px; }
-        .nav-btn.next { right: 24px; }
+        .close {
+            top: calc(
+                14px + env(safe-area-inset-top)
+            );
+
+            right: calc(
+                20px + env(safe-area-inset-right)
+            );
+        }
+
+        .nav-btn {
+            top: 50%;
+            margin-top: -22px;
+        }
+
+        .nav-btn.prev {
+            left: calc(
+                12px + env(safe-area-inset-left)
+            );
+        }
+
+        .nav-btn.next {
+            right: calc(
+                12px + env(safe-area-inset-right)
+            );
+        }
+
+        @media (min-width: 1200px) {
+            .nav-btn.prev {
+                left: 24px;
+            }
+
+            .nav-btn.next {
+                right: 24px;
+            }
+        }
 
         .close svg,
-        .nav-btn svg {
+        .nav-btn svg,
+        .scroll-top svg {
             display: block;
+
             width: 20px;
             height: 20px;
+
             fill: none;
+
             stroke: currentColor;
             stroke-width: 2.4;
+
             stroke-linecap: round;
             stroke-linejoin: round;
+
+            pointer-events: none;
         }
 
-        .close:hover,
-        .nav-btn:hover { background: var(--ctl-bg-hover); }
+        @media (hover: hover) and (pointer: fine) {
+            .close:hover,
+            .nav-btn:hover,
+            .scroll-top:hover {
+                background: var(--ctl-bg-hover);
+            }
+        }
 
         .close:active,
-        .nav-btn:active { transform: scale(0.92); }
-
-        .lightbox button:focus { outline: none; }
-
-        html[data-kb] .close:focus-visible,
-        html[data-kb] .nav-btn:focus-visible,
-        html[data-kb] .action-btn:focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 3px;
+        .nav-btn:active,
+        .scroll-top:active {
+            transform: scale(0.92);
         }
 
         .nav-btn:disabled {
@@ -233,604 +675,3218 @@
             pointer-events: none;
         }
 
+        /* ==========================================
+           ОБЛАСТЬ СКАЧИВАНИЯ
+           ========================================== */
+
         .controls {
             position: absolute;
-            left: 0;
+
             right: 0;
-            bottom: max(28px, env(safe-area-inset-bottom));
+
+            bottom: calc(
+                20px + env(safe-area-inset-bottom)
+            );
+
+            left: 0;
+
+            z-index: 2;
+
             display: flex;
+
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
+
+            gap: 9px;
+
+            padding: 0 16px;
+
+            pointer-events: none;
+        }
+
+        .controls button {
+            pointer-events: auto;
         }
 
         .action-btn {
             display: inline-flex;
+
             align-items: center;
             justify-content: center;
+
             min-height: 44px;
+            min-width: 154px;
+
             padding: 0 24px;
-            color: #fff;
+
+            border: 0;
+            border-radius: 980px;
+
+            color: var(--button-fg);
+            background: var(--button-bg);
+
             font: inherit;
             font-size: 15px;
             font-weight: 500;
             letter-spacing: -0.01em;
-            border: 0;
-            border-radius: 980px;
-            background: var(--accent);
+
+            white-space: nowrap;
+
             cursor: pointer;
-            transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s var(--spring);
+
+            transition:
+                background-color 0.2s ease,
+                opacity 0.2s ease,
+                transform 0.2s var(--spring);
         }
 
-        .action-btn:hover { background: var(--accent-hover); }
-        .action-btn:active { transform: scale(0.97); }
-        .action-btn.loading { opacity: 0.55; pointer-events: none; }
+        @media (hover: hover) and (pointer: fine) {
+            .action-btn:not(:disabled):hover {
+                background: var(--button-hover);
+            }
+        }
 
-        .status { color: var(--muted); text-align: center; grid-column: 1 / -1; padding: 48px 0; }
+        .action-btn:not(:disabled):active {
+            transform: scale(0.97);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.55;
+            cursor: wait;
+        }
+
+        /* ==========================================
+           ИНДИКАТОР И СООБЩЕНИЯ ПРОСМОТРЩИКА
+           ========================================== */
+
+        .viewer-info {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            min-height: 18px;
+
+            gap: 8px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 18px;
+
+            text-align: center;
+        }
+
+        .spinner {
+            display: block;
+
+            width: 15px;
+            height: 15px;
+
+            flex: 0 0 auto;
+
+            border: 2px solid var(--ctl-bg-hover);
+            border-top-color: var(--muted);
+
+            border-radius: 50%;
+
+            animation: spinner-rotate 0.8s linear infinite;
+        }
+
+        @keyframes spinner-rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .retry-image {
+            padding: 2px 4px;
+
+            border: 0;
+
+            background: transparent;
+            color: var(--accent);
+
+            font: inherit;
+            font-weight: 500;
+
+            cursor: pointer;
+        }
+
+        .retry-image:hover {
+            text-decoration: underline;
+        }
+
+        /* ==========================================
+           КНОПКА ВОЗВРАТА НАВЕРХ
+           ========================================== */
+
+        .scroll-top {
+            position: fixed;
+
+            right: calc(
+                24px + env(safe-area-inset-right)
+            );
+
+            bottom: calc(
+                24px + env(safe-area-inset-bottom)
+            );
+
+            z-index: 10;
+
+            background: rgba(245, 245, 247, 0.88);
+
+            color: #1d1d1f;
+
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform: translateY(10px);
+
+            pointer-events: none;
+
+            transition:
+                opacity 0.22s ease,
+                transform 0.22s var(--spring),
+                visibility 0.22s ease;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+
+            transform: translateY(0);
+
+            pointer-events: auto;
+        }
+
+        .scroll-top.visible:active {
+            transform: scale(0.92);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .scroll-top {
+                background: rgba(44, 44, 46, 0.88);
+                color: #fff;
+            }
+        }
+
+        /* ==========================================
+           МОБИЛЬНАЯ ВЕРСИЯ
+           ========================================== */
+
+        @media (max-width: 768px) {
+            .lightbox {
+                padding:
+                    calc(68px + env(safe-area-inset-top))
+                    env(safe-area-inset-right)
+                    calc(100px + env(safe-area-inset-bottom))
+                    env(safe-area-inset-left);
+            }
+
+            .lightbox::backdrop {
+                -webkit-backdrop-filter:
+                    blur(16px) saturate(130%);
+
+                backdrop-filter:
+                    blur(16px) saturate(130%);
+            }
+
+            .close {
+                top: calc(
+                    10px + env(safe-area-inset-top)
+                );
+
+                right: calc(
+                    12px + env(safe-area-inset-right)
+                );
+            }
+
+            .counter {
+                top: calc(
+                    25px + env(safe-area-inset-top)
+                );
+            }
+
+            .nav-btn {
+                background: rgba(0, 0, 0, 0.48);
+                color: #fff;
+            }
+
+            .nav-btn.prev {
+                left: calc(
+                    10px + env(safe-area-inset-left)
+                );
+            }
+
+            .nav-btn.next {
+                right: calc(
+                    10px + env(safe-area-inset-right)
+                );
+            }
+
+            .controls {
+                bottom: calc(
+                    16px + env(safe-area-inset-bottom)
+                );
+            }
+        }
 
         @media (max-width: 600px) {
-            :root { --gap: 12px; --radius: 14px; }
-            .lightbox { padding: 72px 0 96px; }
-            .close { top: 12px; right: 12px; }
-            .nav-btn.prev { left: 10px; }
-            .nav-btn.next { right: 10px; }
+            :root {
+                --gap: 12px;
+                --radius: 14px;
+            }
+
+            .scroll-top {
+                right: calc(
+                    16px + env(safe-area-inset-right)
+                );
+
+                bottom: calc(
+                    16px + env(safe-area-inset-bottom)
+                );
+            }
+
+            .viewer-info {
+                font-size: 12px;
+                gap: 5px;
+            }
         }
-    
-</style>
+
+        @media (pointer: coarse) {
+            .close,
+            .nav-btn {
+                width: 48px;
+                height: 48px;
+            }
+
+            .nav-btn {
+                margin-top: -24px;
+            }
+        }
+
+        /* ==========================================
+           ГОРИЗОНТАЛЬНАЯ ОРИЕНТАЦИЯ СМАРТФОНОВ
+           ========================================== */
+
+        @media (orientation: landscape) and (max-height: 550px) {
+            .lightbox {
+                padding:
+                    max(12px, env(safe-area-inset-top))
+                    calc(58px + env(safe-area-inset-right))
+                    calc(72px + env(safe-area-inset-bottom))
+                    calc(58px + env(safe-area-inset-left));
+            }
+
+            .counter {
+                display: none;
+            }
+
+            .close {
+                top: calc(
+                    6px + env(safe-area-inset-top)
+                );
+
+                right: calc(
+                    6px + env(safe-area-inset-right)
+                );
+            }
+
+            .close,
+            .nav-btn {
+                width: 42px;
+                height: 42px;
+            }
+
+            .nav-btn {
+                margin-top: -21px;
+            }
+
+            .nav-btn.prev {
+                left: calc(
+                    6px + env(safe-area-inset-left)
+                );
+            }
+
+            .nav-btn.next {
+                right: calc(
+                    6px + env(safe-area-inset-right)
+                );
+            }
+
+            .controls {
+                bottom: calc(
+                    6px + env(safe-area-inset-bottom)
+                );
+
+                gap: 4px;
+            }
+
+            .action-btn {
+                min-height: 40px;
+                min-width: 144px;
+
+                padding: 0 20px;
+
+                font-size: 14px;
+            }
+
+            .viewer-info {
+                min-height: 16px;
+
+                font-size: 12px;
+                line-height: 16px;
+            }
+        }
+
+        /* ==========================================
+           УМЕНЬШЕННОЕ ДВИЖЕНИЕ
+           ========================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            .card,
+            .card img,
+            .skeleton,
+            .lightbox,
+            .lightbox[open],
+            .lightbox[open]::backdrop,
+            .stage-full.fade-in,
+            .spinner,
+            .close,
+            .nav-btn,
+            .action-btn,
+            .scroll-top {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .card:hover,
+            .card:active,
+            .close:active,
+            .nav-btn:active,
+            .action-btn:active,
+            .scroll-top:active {
+                transform: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
     <header class="top">
         <h1>Горизонт</h1>
     </header>
 
-    <main class="grid" id="gallery" aria-busy="true"></main>
+    <!-- Галерея -->
+
+    <main
+        class="grid"
+        id="gallery"
+        aria-label="Архив обоев"
+        aria-busy="true"
+    ></main>
 
     <noscript>
-        <p class="status">Для работы архива необходим JavaScript.</p>
+        <p class="status">
+            Для работы архива необходим JavaScript.
+        </p>
     </noscript>
 
-    <dialog class="lightbox" id="viewer" aria-label="Просмотр обоев">
-        <button class="close" id="close" type="button" aria-label="Закрыть просмотр">
+    <!-- Возврат наверх -->
+
+    <button
+        class="scroll-top"
+        id="scrollTop"
+        type="button"
+        aria-label="Вернуться наверх"
+        tabindex="-1"
+    >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 15L12 9L18 15"></path>
+        </svg>
+    </button>
+
+    <!-- Просмотрщик фотографий -->
+
+    <dialog
+        class="lightbox"
+        id="viewer"
+        aria-label="Просмотр обоев"
+    >
+
+        <button
+            class="close"
+            id="close"
+            type="button"
+            aria-label="Закрыть просмотр"
+            autofocus
+        >
             <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M15 5L5 15M5 5l10 10"></path>
             </svg>
         </button>
 
-        <button class="nav-btn prev" id="prev" type="button" aria-label="Предыдущее изображение">
+        <span
+            class="counter"
+            id="counter"
+            aria-live="polite"
+            aria-atomic="true"
+        ></span>
+
+        <button
+            class="nav-btn prev"
+            id="prev"
+            type="button"
+            aria-label="Предыдущее изображение"
+        >
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M14.5 6.5L9 12l5.5 5.5"></path>
             </svg>
         </button>
-        <button class="nav-btn next" id="next" type="button" aria-label="Следующее изображение">
+
+        <button
+            class="nav-btn next"
+            id="next"
+            type="button"
+            aria-label="Следующее изображение"
+        >
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9.5 6.5L15 12l-5.5 5.5"></path>
             </svg>
         </button>
 
-        <img id="bigImage" alt="" referrerpolicy="no-referrer" fetchpriority="high">
+        <div
+            class="image-stage"
+            id="imageStage"
+        ></div>
 
         <div class="controls">
-            <button class="action-btn" id="download" type="button">Скачать UHD</button>
+
+            <div class="viewer-info">
+
+                <span
+                    class="spinner"
+                    id="viewerSpinner"
+                    aria-hidden="true"
+                    hidden
+                ></span>
+
+                <span
+                    id="viewerStatus"
+                    role="status"
+                    aria-live="polite"
+                ></span>
+
+                <button
+                    class="retry-image"
+                    id="retryImage"
+                    type="button"
+                    hidden
+                >
+                    Повторить
+                </button>
+
+            </div>
+
+            <button
+                class="action-btn"
+                id="download"
+                type="button"
+            >
+                Скачать UHD
+            </button>
+
         </div>
+
     </dialog>
 
     <script>
-        document.addEventListener('keydown', () => { document.documentElement.dataset.kb = ''; }, true);
-        document.addEventListener('pointerdown', () => { delete document.documentElement.dataset.kb; }, true);
-
         'use strict';
 
-        const gallery = document.getElementById('gallery');
-        const viewer = document.getElementById('viewer');
-        const bigImage = document.getElementById('bigImage');
-        const downloadBtn = document.getElementById('download');
-        const closeBtn = document.getElementById('close');
-        const prevBtn = document.getElementById('prev');
-        const nextBtn = document.getElementById('next');
+        /* ==========================================
+           НАСТРОЙКИ
+           ========================================== */
 
-        const PAGE_SIZE = 40;
+        const CONFIG = Object.freeze({
+            PAGE_SIZE: 40,
+
+            EAGER_IMAGES: 6,
+
+            HIGH_PRIORITY_IMAGES: 2,
+
+            GALLERY_MARGIN: 500,
+
+            IMAGE_MARGIN: 700,
+
+            JSON_TIMEOUT: 20000,
+
+            THUMB_TIMEOUT: 10000,
+
+            UHD_TIMEOUT: 25000,
+
+            FULL_HD_TIMEOUT: 15000,
+
+            DOWNLOAD_TIMEOUT: 45000,
+
+            PRELOAD_DELAY: 900,
+
+            PRELOAD_TIMEOUT: 20000,
+
+            LOADING_INDICATOR_DELAY: 350,
+
+            DOWNLOAD_SUCCESS_TIME: 1800,
+
+            MAX_PRELOAD_HISTORY: 16
+        });
+
+        /* ==========================================
+           ЭЛЕМЕНТЫ ИНТЕРФЕЙСА
+           ========================================== */
+
+        const gallery =
+            document.getElementById('gallery');
+
+        const viewer =
+            document.getElementById('viewer');
+
+        const imageStage =
+            document.getElementById('imageStage');
+
+        const closeBtn =
+            document.getElementById('close');
+
+        const prevBtn =
+            document.getElementById('prev');
+
+        const nextBtn =
+            document.getElementById('next');
+
+        const downloadBtn =
+            document.getElementById('download');
+
+        const retryImageBtn =
+            document.getElementById('retryImage');
+
+        const viewerStatus =
+            document.getElementById('viewerStatus');
+
+        const viewerSpinner =
+            document.getElementById('viewerSpinner');
+
+        const counter =
+            document.getElementById('counter');
+
+        const scrollTopBtn =
+            document.getElementById('scrollTop');
+
+        const reducedMotion =
+            window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            );
+
+        const finePointer =
+            window.matchMedia(
+                '(hover: hover) and (pointer: fine)'
+            );
+
+        /* ==========================================
+           СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+           ========================================== */
 
         let galleryItems = [];
+
         let renderedCount = 0;
+
         let currentIndex = -1;
-        let blobURL = null;
+
+        let navigationDirection = 1;
+
         let loadToken = 0;
+
         let previouslyFocused = null;
-        let downloadFallbackItem = null;
-        let downloadController = null;
+
+        let sentinel = null;
+
         let sentinelObserver = null;
-        let activeUhdLoader = null;
+
+        let thumbnailObserver = null;
+
+        let galleryController = null;
+
+        let viewerController = null;
+
+        let preloadController = null;
+
+        let downloadController = null;
+
+        let downloadFallbackItem = null;
+
+        let preloadTimer = null;
+
+        let indicatorTimer = null;
+
+        let downloadStateTimer = null;
+
+        let stageCleanupTimer = null;
+
+        let activeDisplayImage = null;
+
+        let viewerIsLoading = false;
+
         const preloadedUHD = new Set();
 
-        function setDownloadState(label, isLoading = false) {
-            downloadBtn.textContent = label;
-            downloadBtn.classList.toggle('loading', isLoading);
+        const activeBlobURLs = new Set();
+
+        /* ==========================================
+           ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+           ========================================== */
+
+        function uniqueSources(sources) {
+            return [...new Set(
+                sources.filter(
+                    source =>
+                        typeof source === 'string' &&
+                        source.length > 0
+                )
+            )];
         }
 
-        function releaseBlobURL() {
-            if (blobURL) {
-                URL.revokeObjectURL(blobURL);
-                blobURL = null;
-            }
+        function abortError() {
+            return new DOMException(
+                'Загрузка отменена',
+                'AbortError'
+            );
         }
 
-        function cancelDownload() {
-            if (downloadController) {
-                downloadController.abort();
-                downloadController = null;
-            }
+        function isAbortError(error) {
+            return error?.name === 'AbortError';
         }
 
-        function cancelUhdLoader() {
-            if (activeUhdLoader) {
-                activeUhdLoader.onload = null;
-                activeUhdLoader.onerror = null;
-                activeUhdLoader.src = '';
-                activeUhdLoader = null;
-            }
+        function isCurrentViewer(token) {
+            return (
+                viewer.open &&
+                token === loadToken &&
+                currentIndex >= 0
+            );
         }
 
-        async function downloadImage(item) {
-            if (!item?.url) return;
-
-            cancelDownload();
-
+        function createAttemptController(
+            parentSignal,
+            timeout
+        ) {
             const controller = new AbortController();
-            downloadController = controller;
-            downloadFallbackItem = null;
-            setDownloadState('Загрузка…', true);
+
+            const abort = () => controller.abort();
+
+            if (parentSignal?.aborted) {
+                controller.abort();
+            } else {
+                parentSignal?.addEventListener(
+                    'abort',
+                    abort,
+                    { once: true }
+                );
+            }
+
+            const timer = setTimeout(
+                abort,
+                timeout
+            );
+
+            return {
+                signal: controller.signal,
+
+                cleanup() {
+                    clearTimeout(timer);
+
+                    parentSignal?.removeEventListener(
+                        'abort',
+                        abort
+                    );
+                }
+            };
+        }
+
+        /* ==========================================
+           ОБРАБОТКА АДРЕСОВ BING
+           ========================================== */
+
+        function normalizeBingUrl(value) {
+            if (typeof value !== 'string') {
+                return '';
+            }
+
+            const source = value.trim();
+
+            if (!source) return '';
 
             try {
-                // Пробуем адреса по очереди: рабочий адрес из просмотрщика, запасной сервер, основной.
-                // Если сервер не отвечает 10 секунд, переходим к следующему
-                const candidates = [...new Set([item.uhdSrc, mirrorUrl(item.url, 1), item.url].filter(Boolean))];
-                let blob = null;
+                const url = new URL(source);
 
-                for (const url of candidates) {
-                    const attemptController = new AbortController();
-                    const cancelAttempt = () => attemptController.abort();
-                    controller.signal.addEventListener('abort', cancelAttempt);
-                    const timer = setTimeout(cancelAttempt, 10000);
-
-                    try {
-                        const response = await fetch(url, {
-                            referrerPolicy: 'no-referrer',
-                            signal: attemptController.signal,
-                        });
-                        clearTimeout(timer);
-                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                        blob = await response.blob();
-                        break;
-                    } catch (attemptError) {
-                        clearTimeout(timer);
-                        if (controller.signal.aborted) throw attemptError;
-                    } finally {
-                        controller.signal.removeEventListener('abort', cancelAttempt);
-                    }
+                if (url.protocol !== 'https:') {
+                    return '';
                 }
 
-                if (!blob) throw new Error('Не удалось скачать файл');
+                const validHost =
+                    url.hostname === 'www.bing.com' ||
+                    url.hostname === 'bing.com' ||
+                    /^tse\d+\.mm\.bing\.net$/.test(
+                        url.hostname
+                    );
 
-                releaseBlobURL();
-                blobURL = URL.createObjectURL(blob);
+                if (!validHost) return '';
 
-                const link = document.createElement('a');
-                link.href = blobURL;
-                link.download = `${item.img_id || 'BING_IMAGE'}.jpg`;
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-
-                setDownloadState('Скачать UHD');
-            } catch (error) {
-                if (error.name === 'AbortError') return;
-                downloadFallbackItem = item;
-                setDownloadState('Открыть UHD');
-            } finally {
-                if (downloadController === controller) {
-                    downloadController = null;
-                    downloadBtn.classList.remove('loading');
+                if (
+                    url.username ||
+                    url.password ||
+                    url.port
+                ) {
+                    return '';
                 }
+
+                if (
+                    url.pathname === '/th' &&
+                    url.searchParams.has('id')
+                ) {
+                    const id =
+                        url.searchParams.get('id');
+
+                    if (!id) return '';
+
+                    url.searchParams.delete('id');
+
+                    url.pathname = '/th/id/' + id;
+                }
+
+                if (
+                    !url.pathname.startsWith('/th/id/')
+                ) {
+                    return '';
+                }
+
+                url.hostname = 'www.bing.com';
+
+                url.hash = '';
+
+                return url.href;
+            } catch {
+                return '';
             }
         }
 
-        // Запасной сервер изображений Bing. В некоторых сетях www.bing.com
-        // недоступен для картинок, а tse*.mm.bing.net открывается нормально
-        function mirrorUrl(url, n) {
-            return (url || '').replace('https://www.bing.com/th/id/', `https://tse${n}.mm.bing.net/th?id=`);
+        function mirrorUrl(source, server = 1) {
+            if (!source) return '';
+
+            try {
+                const original = new URL(source);
+
+                const prefix = '/th/id/';
+
+                if (
+                    !original.pathname.startsWith(prefix)
+                ) {
+                    return source;
+                }
+
+                const id = decodeURIComponent(
+                    original.pathname.slice(prefix.length)
+                );
+
+                if (!id) return '';
+
+                const mirror = new URL(
+                    `https://tse${server}.mm.bing.net/th`
+                );
+
+                mirror.searchParams.set('id', id);
+
+                for (
+                    const [key, value]
+                    of original.searchParams
+                ) {
+                    if (key !== 'id') {
+                        mirror.searchParams.set(
+                            key,
+                            value
+                        );
+                    }
+                }
+
+                return mirror.href;
+            } catch {
+                return '';
+            }
         }
 
-        // Загружает UHD: сначала с запасного сервера, при ошибке — с основного
-        function loadUhd(url, priority, onOk, onFail) {
-            const mirror = mirrorUrl(url, 1);
-            const list = mirror && mirror !== url ? [mirror, url] : [url];
-            let i = 0;
-            const img = new Image();
-            img.referrerPolicy = 'no-referrer';
-            img.fetchPriority = priority;
-            img.decoding = 'async';
-            const next = () => {
-                if (i >= list.length) {
-                    if (onFail) onFail();
+        /* ==========================================
+           РАЗМЕР МИНИАТЮР
+           ========================================== */
+
+        function getThumbWidth() {
+            const connection = navigator.connection;
+
+            if (
+                connection?.saveData ||
+                ['slow-2g', '2g', '3g'].includes(
+                    connection?.effectiveType
+                )
+            ) {
+                return 480;
+            }
+
+            const dpr =
+                window.devicePixelRatio || 1;
+
+            if (dpr >= 2) return 800;
+
+            if (dpr >= 1.5) return 640;
+
+            return 480;
+        }
+
+        function toThumb(
+            source,
+            width = getThumbWidth()
+        ) {
+            if (!source) return '';
+
+            try {
+                const url = new URL(source);
+
+                const height = Math.round(
+                    width * 9 / 16
+                );
+
+                url.searchParams.set('w', width);
+
+                url.searchParams.set('h', height);
+
+                url.searchParams.set('rs', '1');
+
+                url.searchParams.set('c', '7');
+
+                return url.href;
+            } catch {
+                return '';
+            }
+        }
+
+        function getThumbnailSources(item, index) {
+            const source = item.preview || item.url;
+
+            const server = 1 + (index % 2);
+
+            const mirror = mirrorUrl(
+                source,
+                server
+            );
+
+            const width = getThumbWidth();
+
+            return uniqueSources([
+                item.thumbSrc,
+
+                toThumb(mirror, width),
+
+                toThumb(source, width),
+
+                item.preview
+                    ? mirror
+                    : '',
+
+                item.preview
+            ]);
+        }
+
+        function getUhdSources(item) {
+            if (!item.url) return [];
+
+            return uniqueSources([
+                item.uhdSrc,
+
+                mirrorUrl(item.url, 1),
+
+                item.url,
+
+                mirrorUrl(item.url, 2)
+            ]);
+        }
+
+        function getFullHdSources(item) {
+            if (!item.preview) return [];
+
+            return uniqueSources([
+                item.fullHdSrc,
+
+                mirrorUrl(item.preview, 1),
+
+                item.preview,
+
+                mirrorUrl(item.preview, 2)
+            ]);
+        }
+
+        /* ==========================================
+           УНИВЕРСАЛЬНЫЙ ЗАГРУЗЧИК ИЗОБРАЖЕНИЙ
+           ========================================== */
+
+        function loadImage(
+            source,
+            {
+                signal,
+                timeout = CONFIG.THUMB_TIMEOUT,
+                priority = 'auto'
+            } = {}
+        ) {
+            return new Promise((resolve, reject) => {
+                if (!source) {
+                    reject(
+                        new Error(
+                            'Не указан адрес изображения'
+                        )
+                    );
+
                     return;
                 }
-                img.src = list[i++];
-            };
-            img.onload = () => onOk(img.currentSrc || img.src);
-            img.onerror = next;
-            next();
-            return img;
+
+                if (signal?.aborted) {
+                    reject(abortError());
+                    return;
+                }
+
+                const img = new Image();
+
+                img.decoding = 'async';
+
+                img.referrerPolicy = 'no-referrer';
+
+                img.fetchPriority = priority;
+
+                let finished = false;
+
+                let timer = null;
+
+                function cleanup() {
+                    clearTimeout(timer);
+
+                    img.onload = null;
+
+                    img.onerror = null;
+
+                    signal?.removeEventListener(
+                        'abort',
+                        onAbort
+                    );
+                }
+
+                function fail(error) {
+                    if (finished) return;
+
+                    finished = true;
+
+                    cleanup();
+
+                    img.removeAttribute('src');
+
+                    reject(error);
+                }
+
+                function onAbort() {
+                    fail(abortError());
+                }
+
+                img.onload = () => {
+                    if (finished) return;
+
+                    if (
+                        !img.naturalWidth ||
+                        !img.naturalHeight
+                    ) {
+                        fail(
+                            new Error(
+                                'Некорректное изображение'
+                            )
+                        );
+
+                        return;
+                    }
+
+                    finished = true;
+
+                    cleanup();
+
+                    resolve(img);
+                };
+
+                img.onerror = () => {
+                    fail(
+                        new Error(
+                            'Изображение недоступно'
+                        )
+                    );
+                };
+
+                signal?.addEventListener(
+                    'abort',
+                    onAbort,
+                    { once: true }
+                );
+
+                timer = setTimeout(() => {
+                    fail(
+                        new Error(
+                            'Превышено время ожидания'
+                        )
+                    );
+                }, timeout);
+
+                img.src = source;
+            });
         }
 
-        function preloadUHD(url) {
-            if (!url || preloadedUHD.has(url)) return;
-            preloadedUHD.add(url);
-            loadUhd(url, 'low', () => {}, () => preloadedUHD.delete(url));
+        async function loadFromSources(
+            sources,
+            options = {}
+        ) {
+            const list = uniqueSources(sources);
+
+            let lastError = null;
+
+            for (const source of list) {
+                if (options.signal?.aborted) {
+                    throw abortError();
+                }
+
+                try {
+                    const img = await loadImage(
+                        source,
+                        options
+                    );
+
+                    if (options.signal?.aborted) {
+                        throw abortError();
+                    }
+
+                    return img;
+                } catch (error) {
+                    if (
+                        isAbortError(error) ||
+                        options.signal?.aborted
+                    ) {
+                        throw abortError();
+                    }
+
+                    lastError = error;
+                }
+            }
+
+            throw (
+                lastError ||
+                new Error(
+                    'Нет доступных изображений'
+                )
+            );
         }
 
-        function openViewer(index) {
+        /* ==========================================
+           ЗАГРУЗКА КАРТОЧЕК
+           ========================================== */
+
+        async function loadThumbnail(card) {
+            if (
+                card.dataset.loading === 'true' ||
+                card.dataset.loaded === 'true'
+            ) {
+                return;
+            }
+
+            const index = Number(
+                card.dataset.index
+            );
+
             const item = galleryItems[index];
+
             if (!item) return;
 
-            currentIndex = index;
-            downloadFallbackItem = null;
-            cancelDownload();
-            cancelUhdLoader();
+            card.dataset.loading = 'true';
 
-            if (!viewer.open) {
-                previouslyFocused = document.activeElement;
-                viewer.showModal();
-                document.body.style.overflow = 'hidden';
-            }
+            const sources = getThumbnailSources(
+                item,
+                index
+            );
 
-            const isFirst = index <= 0;
-            const isLast = index >= galleryItems.length - 1;
+            try {
+                const img = await loadFromSources(
+                    sources,
+                    {
+                        timeout: CONFIG.THUMB_TIMEOUT,
 
-            if (isLast && document.activeElement === nextBtn) {
-                (!isFirst ? prevBtn : closeBtn).focus();
-            } else if (isFirst && document.activeElement === prevBtn) {
-                (!isLast ? nextBtn : closeBtn).focus();
-            } else if (document.activeElement !== nextBtn && document.activeElement !== prevBtn) {
-                closeBtn.focus();
-            }
-
-            prevBtn.disabled = isFirst;
-            nextBtn.disabled = isLast;
-
-            const token = ++loadToken;
-            bigImage.alt = item.img_id || 'Обои Bing';
-            bigImage.fetchPriority = 'high';
-
-            // Если есть и превью, и UHD — мгновенно показываем превью из кэша, а UHD грузим с высоким приоритетом
-            if (item.preview && item.url && item.preview !== item.url) {
-                bigImage.onload = null;
-                bigImage.onerror = null;
-                bigImage.src = item.preview;
-                bigImage.style.opacity = '1';
-                setDownloadState('Скачать UHD');
-
-                activeUhdLoader = loadUhd(item.url, 'high', workingSrc => {
-                    if (token !== loadToken) return;
-                    activeUhdLoader = null;
-                    bigImage.src = workingSrc;
-                    item.uhdSrc = workingSrc;
-                    preloadedUHD.add(item.url);
-                    if (galleryItems[index + 1]?.url) preloadUHD(galleryItems[index + 1].url);
-                    if (galleryItems[index - 1]?.url) preloadUHD(galleryItems[index - 1].url);
-                }, () => {
-                    if (token !== loadToken) return;
-                    activeUhdLoader = null;
-                });
-            } else {
-                bigImage.style.opacity = '0';
-                setDownloadState('Загрузка…', true);
-
-                const targetSrc = item.url || item.preview;
-
-                bigImage.onload = () => {
-                    if (token !== loadToken) return;
-                    bigImage.style.opacity = '1';
-                    setDownloadState('Скачать UHD');
-                    if (galleryItems[index + 1]?.url) preloadUHD(galleryItems[index + 1].url);
-                    if (galleryItems[index - 1]?.url) preloadUHD(galleryItems[index - 1].url);
-                };
-
-                bigImage.onerror = () => {
-                    if (token !== loadToken) return;
-                    if (bigImage.src !== item.preview && item.preview) {
-                        bigImage.src = item.preview;
-                    } else {
-                        setDownloadState('Ошибка загрузки', true);
+                        priority:
+                            index <
+                            CONFIG.HIGH_PRIORITY_IMAGES
+                                ? 'high'
+                                : 'auto'
                     }
-                };
+                );
 
-                bigImage.src = targetSrc;
+                if (!card.isConnected) return;
+
+                img.alt = '';
+
+                img.setAttribute(
+                    'aria-hidden',
+                    'true'
+                );
+
+                img.draggable = false;
+
+                item.thumbSrc =
+                    img.currentSrc || img.src;
+
+                card.classList.remove('error');
+
+                card.replaceChildren(img);
+
+                card.dataset.loaded = 'true';
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        if (img.isConnected) {
+                            img.classList.add(
+                                'loaded'
+                            );
+                        }
+                    });
+                });
+            } catch (error) {
+                if (
+                    isAbortError(error) ||
+                    !card.isConnected
+                ) {
+                    return;
+                }
+
+                card.classList.add('error');
+
+                card.setAttribute(
+                    'aria-label',
+                    `Открыть изображение ${index + 1}. Превью недоступно`
+                );
+            } finally {
+                delete card.dataset.loading;
             }
         }
 
-        function closeViewer() {
-            if (viewer.open) viewer.close();
-        }
+        function setupThumbnailObserver() {
+            thumbnailObserver?.disconnect();
 
-        function navigate(direction) {
-            const next = currentIndex + direction;
-            if (next < 0 || next >= galleryItems.length) return;
-            openViewer(next);
+            if (
+                !('IntersectionObserver' in window)
+            ) {
+                thumbnailObserver = null;
+                return;
+            }
+
+            thumbnailObserver =
+                new IntersectionObserver(
+                    entries => {
+                        for (const entry of entries) {
+                            if (
+                                !entry.isIntersecting
+                            ) {
+                                continue;
+                            }
+
+                            thumbnailObserver
+                                .unobserve(entry.target);
+
+                            loadThumbnail(
+                                entry.target
+                            );
+                        }
+                    },
+                    {
+                        rootMargin:
+                            `${CONFIG.IMAGE_MARGIN}px 0px`
+                    }
+                );
         }
 
         function createCard(item, index) {
-            const card = document.createElement('button');
+            const card =
+                document.createElement('button');
+
             card.className = 'card';
+
             card.type = 'button';
-            card.setAttribute('aria-label', `Открыть ${item.img_id || 'обои'}`);
 
-            const img = document.createElement('img');
-            img.alt = '';
-            img.setAttribute('aria-hidden', 'true');
-            img.decoding = 'async';
-            img.referrerPolicy = 'no-referrer';
+            card.dataset.index = String(index);
 
-            if (index < 6) {
-                img.loading = 'eager';
-                img.fetchPriority = index < 2 ? 'high' : 'auto';
+            card.setAttribute(
+                'aria-label',
+                `Открыть изображение ${index + 1}`
+            );
+
+            if (
+                index < CONFIG.EAGER_IMAGES ||
+                !thumbnailObserver
+            ) {
+                loadThumbnail(card);
             } else {
-                img.loading = 'lazy';
+                thumbnailObserver.observe(card);
             }
 
-            const primarySrc = item.preview || item.url;
-            const plainSrc = item.plain || primarySrc;
-            const mirrorPlain = mirrorUrl(plainSrc, 1 + (index % 2));
-            const mirrorThumb = toThumb(mirrorPlain);
-
-            // Порядок попыток: запасной сервер, основной сервер, затем обычные ссылки без параметров.
-            // Сброс соединения часто разовый, поэтому в конце ещё одна попытка
-            const sources = [
-                mirrorThumb,
-                primarySrc,
-                mirrorPlain,
-                plainSrc,
-                mirrorThumb + '&r=1',
-            ];
-            let attempt = 0;
-            let waiting = false;
-            let timer = null;
-
-            const watch = () => {
-                clearTimeout(timer);
-                timer = setTimeout(advance, 8000);
-            };
-
-            function advance() {
-                if (waiting) return;
-                waiting = true;
-                clearTimeout(timer);
-                attempt++;
-                if (attempt < sources.length) {
-                    setTimeout(() => {
-                        waiting = false;
-                        img.src = sources[attempt];
-                        watch();
-                    }, 300 * attempt);
-                } else {
-                    img.classList.add('loaded');
-                }
-            }
-
-            img.addEventListener('load', () => {
-                clearTimeout(timer);
-                img.classList.add('loaded');
-                // Запоминаем рабочий адрес превью: его же использует просмотрщик
-                item.preview = img.currentSrc || img.src;
-            }, { once: true });
-
-            img.addEventListener('error', advance);
-
-            img.src = sources[0];
-            if (index < 6) watch();
-
-            card.append(img);
-
-            // Предзагружаем UHD только при осознанном наведении (задержка 300 мс),
-            // чтобы при быстром скролле не забивать канал фоновыми 4K-файлами
-            let hoverTimer = null;
-            card.addEventListener('pointerenter', () => {
-                if (preloadedUHD.has(item.url)) return;
-                hoverTimer = setTimeout(() => {
-                    hoverTimer = null;
-                    preloadUHD(item.url);
-                }, 300);
-            });
-            card.addEventListener('pointerleave', () => {
-                if (hoverTimer) {
-                    clearTimeout(hoverTimer);
-                    hoverTimer = null;
-                }
-            });
-
-            card.addEventListener('click', () => openViewer(index));
             return card;
         }
 
+        /* ==========================================
+           ПОРЦИОННАЯ ОТРИСОВКА ГАЛЕРЕИ
+           ========================================== */
+
         function renderNextBatch() {
-            if (renderedCount >= galleryItems.length) return;
+            if (
+                renderedCount >= galleryItems.length
+            ) {
+                return;
+            }
 
-            const nextBatch = galleryItems.slice(renderedCount, renderedCount + PAGE_SIZE);
-            const fragment = document.createDocumentFragment();
+            const end = Math.min(
+                renderedCount + CONFIG.PAGE_SIZE,
+                galleryItems.length
+            );
 
-            nextBatch.forEach((item, offset) => {
-                fragment.append(createCard(item, renderedCount + offset));
-            });
+            const fragment =
+                document.createDocumentFragment();
 
-            renderedCount += nextBatch.length;
+            for (
+                let index = renderedCount;
+                index < end;
+                index++
+            ) {
+                fragment.append(
+                    createCard(
+                        galleryItems[index],
+                        index
+                    )
+                );
+            }
 
-            const sentinel = document.getElementById('gallery-sentinel');
-            if (sentinel) {
-                gallery.insertBefore(fragment, sentinel);
-                if (renderedCount >= galleryItems.length) {
-                    sentinel.remove();
-                    if (sentinelObserver) sentinelObserver.disconnect();
-                }
+            renderedCount = end;
+
+            if (sentinel?.isConnected) {
+                gallery.insertBefore(
+                    fragment,
+                    sentinel
+                );
             } else {
                 gallery.append(fragment);
+            }
+
+            if (
+                renderedCount >= galleryItems.length
+            ) {
+                sentinelObserver?.disconnect();
+
+                sentinel?.remove();
+
+                sentinel = null;
+            } else if (
+                sentinel &&
+                sentinelObserver
+            ) {
+                // Повторное наблюдение учитывает
+                // очень высокие и широкие экраны.
+
+                sentinelObserver.unobserve(sentinel);
+
+                sentinelObserver.observe(sentinel);
             }
         }
 
         function setupInfiniteScroll() {
-            if (sentinelObserver) sentinelObserver.disconnect();
+            sentinelObserver?.disconnect();
 
-            const sentinel = document.createElement('div');
-            sentinel.id = 'gallery-sentinel';
-            sentinel.style.width = '100%';
-            sentinel.style.height = '60px';
-            sentinel.style.gridColumn = '1 / -1';
+            sentinel?.remove();
+
+            sentinel = null;
+
+            if (
+                renderedCount >= galleryItems.length
+            ) {
+                return;
+            }
+
+            if (
+                !('IntersectionObserver' in window)
+            ) {
+                const more =
+                    document.createElement('button');
+
+                more.type = 'button';
+
+                more.className = 'action-btn';
+
+                more.textContent = 'Показать ещё';
+
+                more.style.gridColumn = '1 / -1';
+
+                more.style.justifySelf = 'center';
+
+                more.addEventListener('click', () => {
+                    renderNextBatch();
+                });
+
+                sentinel = more;
+
+                gallery.append(more);
+
+                return;
+            }
+
+            sentinel =
+                document.createElement('div');
+
+            sentinel.className =
+                'gallery-sentinel';
+
+            sentinel.setAttribute(
+                'aria-hidden',
+                'true'
+            );
+
             gallery.append(sentinel);
 
-            sentinelObserver = new IntersectionObserver((entries) => {
-                if (entries[0].isIntersecting) {
-                    renderNextBatch();
-                }
-            }, { rootMargin: '300px 0px' });
+            sentinelObserver =
+                new IntersectionObserver(
+                    entries => {
+                        if (
+                            entries.some(
+                                entry =>
+                                    entry.isIntersecting
+                            )
+                        ) {
+                            renderNextBatch();
+                        }
+                    },
+                    {
+                        rootMargin:
+                            `${CONFIG.GALLERY_MARGIN}px 0px`
+                    }
+                );
 
             sentinelObserver.observe(sentinel);
         }
 
-        function toThumb(url) {
-            if (!url) return '';
-            const sep = url.includes('?') ? '&' : '?';
-            return url + sep + 'w=480&h=270&rs=1&c=7';
+        /* ==========================================
+           ПОДГОТОВКА ДАННЫХ JSON
+           ========================================== */
+
+        function prepareGalleryItems(data) {
+            if (
+                !data ||
+                typeof data !== 'object'
+            ) {
+                throw new Error(
+                    'Некорректный формат data.json'
+                );
+            }
+
+            const rawItems = Array.isArray(data)
+                ? data
+                : Object.values(data);
+
+            const validItems = [];
+
+            for (const raw of rawItems) {
+                if (
+                    !raw ||
+                    typeof raw !== 'object'
+                ) {
+                    continue;
+                }
+
+                const url = normalizeBingUrl(
+                    raw.url
+                );
+
+                const preview = normalizeBingUrl(
+                    raw.preview
+                );
+
+                if (!url && !preview) continue;
+
+                const imgId =
+                    typeof raw.img_id === 'string'
+                        ? raw.img_id.trim()
+                        : '';
+
+                const sortKey =
+                    typeof raw.sort_key === 'string'
+                        ? raw.sort_key.trim()
+                        : '';
+
+                const date =
+                    /^\d{8}/.test(sortKey)
+                        ? sortKey.slice(0, 8)
+                        : '';
+
+                validItems.push({
+                    img_id: imgId,
+
+                    sort_key: sortKey,
+
+                    date,
+
+                    // Исходные адреса из data.json
+
+                    url,
+
+                    preview,
+
+                    // Рабочие ссылки в памяти браузера
+
+                    thumbSrc: '',
+
+                    uhdSrc: '',
+
+                    fullHdSrc: ''
+                });
+            }
+
+            // Новые фотографии показываются первыми.
+            // У одинаковых дат сохраняется исходный
+            // порядок записей в data.json.
+
+            validItems.sort((a, b) => {
+                if (a.date === b.date) return 0;
+
+                return a.date > b.date ? -1 : 1;
+            });
+
+            // Удаление дубликатов
+
+            const seen = new Set();
+
+            return validItems.filter(item => {
+                const key =
+                    item.img_id ||
+                    item.url ||
+                    item.preview;
+
+                if (seen.has(key)) return false;
+
+                seen.add(key);
+
+                return true;
+            });
+        }
+
+        /* ==========================================
+           СОСТОЯНИЯ ЗАГРУЗКИ АРХИВА
+           ========================================== */
+
+        function showSkeletons() {
+            gallery.setAttribute(
+                'aria-busy',
+                'true'
+            );
+
+            const fragment =
+                document.createDocumentFragment();
+
+            for (let i = 0; i < 8; i++) {
+                const skeleton =
+                    document.createElement('div');
+
+                skeleton.className = 'skeleton';
+
+                skeleton.setAttribute(
+                    'aria-hidden',
+                    'true'
+                );
+
+                fragment.append(skeleton);
+            }
+
+            gallery.replaceChildren(fragment);
+        }
+
+        function showGalleryError() {
+            gallery.setAttribute(
+                'aria-busy',
+                'false'
+            );
+
+            const container =
+                document.createElement('div');
+
+            container.className = 'status';
+
+            const message =
+                document.createElement('p');
+
+            message.setAttribute('role', 'alert');
+
+            message.textContent =
+                'Не удалось загрузить архив.';
+
+            const retry =
+                document.createElement('button');
+
+            retry.type = 'button';
+
+            retry.className = 'action-btn';
+
+            retry.textContent = 'Повторить';
+
+            retry.addEventListener(
+                'click',
+                loadGallery,
+                { once: true }
+            );
+
+            container.append(message, retry);
+
+            gallery.replaceChildren(container);
         }
 
         function renderGallery(data) {
-            const rawItems = Array.isArray(data) ? data : Object.values(data || {});
-            const validItems = [];
+            galleryItems =
+                prepareGalleryItems(data);
 
-            for (let i = 0; i < rawItems.length; i++) {
-                const item = rawItems[i];
-                if (item && (item.url || item.preview)) {
-                    validItems.push({
-                        img_id: item.img_id,
-                        url: item.url ? item.url.replace('/th?id=', '/th/id/') : '',
-                        preview: item.preview
-                            ? toThumb(item.preview.replace('/th?id=', '/th/id/'))
-                            : (item.url ? toThumb(item.url.replace('/th?id=', '/th/id/')) : ''),
-                        plain: (item.preview || item.url || '').replace('/th?id=', '/th/id/'),
-                    });
-                }
-            }
+            renderedCount = 0;
 
-            galleryItems = validItems;
-            gallery.setAttribute('aria-busy', 'false');
+            sentinelObserver?.disconnect();
 
-            if (!validItems.length) {
-                gallery.innerHTML = '<p class="status">Архив пока пуст.</p>';
+            thumbnailObserver?.disconnect();
+
+            sentinel = null;
+
+            gallery.replaceChildren();
+
+            if (!galleryItems.length) {
+                const empty =
+                    document.createElement('p');
+
+                empty.className = 'status';
+
+                empty.textContent =
+                    'Архив пока пуст.';
+
+                gallery.append(empty);
+
+                gallery.setAttribute(
+                    'aria-busy',
+                    'false'
+                );
+
                 return;
             }
 
-            renderedCount = 0;
-            gallery.replaceChildren();
+            setupThumbnailObserver();
+
             renderNextBatch();
 
-            if (validItems.length > PAGE_SIZE) {
-                setupInfiniteScroll();
-            }
+            setupInfiniteScroll();
+
+            gallery.setAttribute(
+                'aria-busy',
+                'false'
+            );
         }
 
         async function loadGallery() {
+            galleryController?.abort();
+
+            const controller =
+                new AbortController();
+
+            galleryController = controller;
+
+            showSkeletons();
+
+            const timer = setTimeout(
+                () => controller.abort(),
+                CONFIG.JSON_TIMEOUT
+            );
+
             try {
-                const response = await fetch('data.json');
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const response = await fetch(
+                    'data.json',
+                    {
+                        signal: controller.signal,
+
+                        credentials: 'same-origin'
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        `HTTP ${response.status}`
+                    );
+                }
+
                 const data = await response.json();
+
+                if (
+                    galleryController !== controller
+                ) {
+                    return;
+                }
+
                 renderGallery(data);
             } catch (error) {
-                console.error('Не удалось загрузить архив:', error);
-                gallery.setAttribute('aria-busy', 'false');
-                gallery.innerHTML = '<p class="status">Ошибка загрузки архива.</p>';
+                if (
+                    galleryController !== controller
+                ) {
+                    return;
+                }
+
+                console.error(
+                    'Не удалось загрузить архив:',
+                    error
+                );
+
+                showGalleryError();
+            } finally {
+                clearTimeout(timer);
+
+                if (
+                    galleryController === controller
+                ) {
+                    galleryController = null;
+                }
             }
         }
 
-        downloadBtn.addEventListener('click', () => {
-            if (downloadFallbackItem?.url) {
-                window.open(downloadFallbackItem.uhdSrc || downloadFallbackItem.url, '_blank', 'noopener,noreferrer');
+        /* ==========================================
+           ФОНОВАЯ ПРЕДЗАГРУЗКА UHD
+           ========================================== */
+
+        function canPreloadUHD() {
+            if (document.hidden) return false;
+
+            if (!viewer.open) return false;
+
+            if (!finePointer.matches) return false;
+
+            const connection = navigator.connection;
+
+            if (connection?.saveData) return false;
+
+            if (
+                ['slow-2g', '2g', '3g'].includes(
+                    connection?.effectiveType
+                )
+            ) {
+                return false;
+            }
+
+            return true;
+        }
+
+        function markPreloaded(url) {
+            if (!url) return;
+
+            preloadedUHD.delete(url);
+
+            preloadedUHD.add(url);
+
+            while (
+                preloadedUHD.size >
+                CONFIG.MAX_PRELOAD_HISTORY
+            ) {
+                const oldest =
+                    preloadedUHD.keys().next().value;
+
+                preloadedUHD.delete(oldest);
+            }
+        }
+
+        function cancelPreload() {
+            clearTimeout(preloadTimer);
+
+            preloadTimer = null;
+
+            preloadController?.abort();
+
+            preloadController = null;
+        }
+
+        function schedulePreload(index, token) {
+            cancelPreload();
+
+            if (!canPreloadUHD()) return;
+
+            const nextIndex =
+                index + navigationDirection;
+
+            const item = galleryItems[nextIndex];
+
+            if (
+                !item?.url ||
+                preloadedUHD.has(item.url)
+            ) {
                 return;
             }
-            if (currentIndex >= 0) {
-                downloadImage(galleryItems[currentIndex]);
+
+            preloadTimer = setTimeout(async () => {
+                preloadTimer = null;
+
+                if (
+                    !isCurrentViewer(token) ||
+                    !canPreloadUHD() ||
+                    downloadController
+                ) {
+                    return;
+                }
+
+                const controller =
+                    new AbortController();
+
+                preloadController = controller;
+
+                try {
+                    const sources =
+                        getUhdSources(item);
+
+                    // Фоновая загрузка делает только
+                    // одну попытку для экономии трафика.
+
+                    if (!sources.length) return;
+
+                    const img = await loadImage(
+                        sources[0],
+                        {
+                            signal: controller.signal,
+
+                            timeout:
+                                CONFIG.PRELOAD_TIMEOUT,
+
+                            priority: 'low'
+                        }
+                    );
+
+                    if (
+                        controller.signal.aborted
+                    ) {
+                        return;
+                    }
+
+                    item.uhdSrc =
+                        img.currentSrc || img.src;
+
+                    markPreloaded(item.url);
+                } catch {
+                    // Ошибка фоновой загрузки
+                    // не мешает просмотру.
+                } finally {
+                    if (
+                        preloadController ===
+                        controller
+                    ) {
+                        preloadController = null;
+                    }
+                }
+            }, CONFIG.PRELOAD_DELAY);
+        }
+
+        /* ==========================================
+           СОСТОЯНИЯ ПРОСМОТРЩИКА
+           ========================================== */
+
+        function setViewerStatus(
+            message = '',
+            {
+                loading = false,
+                retry = false
+            } = {}
+        ) {
+            viewerStatus.textContent = message;
+
+            viewerSpinner.hidden = !loading;
+
+            retryImageBtn.hidden = !retry;
+        }
+
+        function startViewerIndicator(token) {
+            clearTimeout(indicatorTimer);
+
+            viewerIsLoading = true;
+
+            imageStage.setAttribute(
+                'aria-busy',
+                'true'
+            );
+
+            setViewerStatus();
+
+            indicatorTimer = setTimeout(() => {
+                if (
+                    !isCurrentViewer(token) ||
+                    !viewerIsLoading
+                ) {
+                    return;
+                }
+
+                setViewerStatus('', {
+                    loading: true
+                });
+            }, CONFIG.LOADING_INDICATOR_DELAY);
+        }
+
+        function stopViewerIndicator() {
+            clearTimeout(indicatorTimer);
+
+            indicatorTimer = null;
+
+            viewerIsLoading = false;
+
+            imageStage.setAttribute(
+                'aria-busy',
+                'false'
+            );
+
+            viewerSpinner.hidden = true;
+        }
+
+        function clearStage() {
+            clearTimeout(stageCleanupTimer);
+
+            stageCleanupTimer = null;
+
+            activeDisplayImage = null;
+
+            for (const img of imageStage.children) {
+                img.onload = null;
+
+                img.onerror = null;
+
+                img.removeAttribute('src');
             }
-        });
 
-        closeBtn.addEventListener('click', closeViewer);
-        prevBtn.addEventListener('click', () => navigate(-1));
-        nextBtn.addEventListener('click', () => navigate(1));
+            imageStage.replaceChildren();
+        }
 
-        let touchStartX = 0;
-        let touchStartY = 0;
+        function showThumbnail(item, index, token) {
+            if (!item.thumbSrc) return;
 
-        viewer.addEventListener('touchstart', event => {
-            if (event.touches.length === 1) {
-                touchStartX = event.touches[0].clientX;
-                touchStartY = event.touches[0].clientY;
+            const img = new Image();
+
+            img.className = 'stage-preview';
+
+            img.alt = `Обои Bing ${index + 1}`;
+
+            img.decoding = 'async';
+
+            img.referrerPolicy = 'no-referrer';
+
+            img.draggable = false;
+
+            img.onload = () => {
+                if (
+                    !isCurrentViewer(token) ||
+                    !img.isConnected
+                ) {
+                    return;
+                }
+
+                if (
+                    !activeDisplayImage ||
+                    activeDisplayImage === img
+                ) {
+                    activeDisplayImage = img;
+                }
+            };
+
+            img.onerror = () => {
+                img.remove();
+
+                if (activeDisplayImage === img) {
+                    activeDisplayImage = null;
+                }
+            };
+
+            img.src = item.thumbSrc;
+
+            imageStage.append(img);
+
+            if (
+                img.complete &&
+                img.naturalWidth
+            ) {
+                activeDisplayImage = img;
             }
-        }, { passive: true });
+        }
 
-        viewer.addEventListener('touchend', event => {
-            if (!viewer.open || event.changedTouches.length === 0) return;
-            const deltaX = event.changedTouches[0].clientX - touchStartX;
-            const deltaY = event.changedTouches[0].clientY - touchStartY;
+        async function showFullImage(
+            img,
+            index,
+            token
+        ) {
+            if (!isCurrentViewer(token)) return;
 
-            if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
-                navigate(deltaX < 0 ? 1 : -1);
+            // Декодируем до показа, чтобы уменьшить
+            // вероятность появления пустого кадра.
+
+            if (typeof img.decode === 'function') {
+                try {
+                    await img.decode();
+                } catch {
+                    // Некоторые браузеры могут отклонить
+                    // decode() для уже загруженного файла.
+                }
             }
-        }, { passive: true });
 
-        viewer.addEventListener('click', event => {
-            if (event.target === viewer) {
-                closeViewer();
+            if (!isCurrentViewer(token)) return;
+
+            img.className = 'stage-full';
+
+            img.alt = `Обои Bing ${index + 1}`;
+
+            img.draggable = false;
+
+            const oldImages = [
+                ...imageStage.querySelectorAll('img')
+            ];
+
+            if (!reducedMotion.matches) {
+                img.classList.add('fade-in');
+            }
+
+            for (const oldImg of oldImages) {
+                oldImg.alt = '';
+
+                oldImg.setAttribute(
+                    'aria-hidden',
+                    'true'
+                );
+            }
+
+            imageStage.append(img);
+
+            activeDisplayImage = img;
+
+            const removeOldImages = () => {
+                for (const oldImg of oldImages) {
+                    oldImg.onload = null;
+
+                    oldImg.onerror = null;
+
+                    oldImg.removeAttribute('src');
+
+                    oldImg.remove();
+                }
+            };
+
+            clearTimeout(stageCleanupTimer);
+
+            if (reducedMotion.matches) {
+                removeOldImages();
+            } else {
+                stageCleanupTimer = setTimeout(
+                    removeOldImages,
+                    280
+                );
+            }
+        }
+
+        /* ==========================================
+           ЗАГРУЗКА ИЗОБРАЖЕНИЯ В ПРОСМОТРЩИКЕ
+           ========================================== */
+
+        async function loadViewerImage(
+            item,
+            index,
+            token
+        ) {
+            const controller =
+                new AbortController();
+
+            viewerController = controller;
+
+            const signal = controller.signal;
+
+            startViewerIndicator(token);
+
+            try {
+                // 1. Пробуем оригинал UHD
+
+                if (item.url) {
+                    try {
+                        const img =
+                            await loadFromSources(
+                                getUhdSources(item),
+                                {
+                                    signal,
+
+                                    timeout:
+                                        CONFIG.UHD_TIMEOUT,
+
+                                    priority: 'high'
+                                }
+                            );
+
+                        if (
+                            !isCurrentViewer(token) ||
+                            signal.aborted
+                        ) {
+                            return;
+                        }
+
+                        item.uhdSrc =
+                            img.currentSrc || img.src;
+
+                        markPreloaded(item.url);
+
+                        await showFullImage(
+                            img,
+                            index,
+                            token
+                        );
+
+                        if (
+                            !isCurrentViewer(token) ||
+                            signal.aborted
+                        ) {
+                            return;
+                        }
+
+                        stopViewerIndicator();
+
+                        setViewerStatus();
+
+                        schedulePreload(
+                            index,
+                            token
+                        );
+
+                        return;
+                    } catch (error) {
+                        if (
+                            isAbortError(error) ||
+                            signal.aborted
+                        ) {
+                            return;
+                        }
+                    }
+                }
+
+                // 2. Если UHD недоступен,
+                // пробуем исходное Full HD.
+
+                if (item.preview) {
+                    try {
+                        const img =
+                            await loadFromSources(
+                                getFullHdSources(item),
+                                {
+                                    signal,
+
+                                    timeout:
+                                        CONFIG.FULL_HD_TIMEOUT,
+
+                                    priority: 'high'
+                                }
+                            );
+
+                        if (
+                            !isCurrentViewer(token) ||
+                            signal.aborted
+                        ) {
+                            return;
+                        }
+
+                        item.fullHdSrc =
+                            img.currentSrc || img.src;
+
+                        await showFullImage(
+                            img,
+                            index,
+                            token
+                        );
+
+                        if (
+                            !isCurrentViewer(token) ||
+                            signal.aborted
+                        ) {
+                            return;
+                        }
+
+                        stopViewerIndicator();
+
+                        if (item.url) {
+                            setViewerStatus(
+                                'Доступно только Full HD',
+                                { retry: true }
+                            );
+                        } else {
+                            setViewerStatus();
+                        }
+
+                        return;
+                    } catch (error) {
+                        if (
+                            isAbortError(error) ||
+                            signal.aborted
+                        ) {
+                            return;
+                        }
+                    }
+                }
+
+                // 3. Оставляем миниатюру, если она есть.
+
+                if (!isCurrentViewer(token)) return;
+
+                stopViewerIndicator();
+
+                if (
+                    activeDisplayImage?.naturalWidth
+                ) {
+                    setViewerStatus(
+                        'Доступно только превью',
+                        { retry: true }
+                    );
+                } else {
+                    setViewerStatus(
+                        'Ошибка загрузки',
+                        { retry: true }
+                    );
+                }
+            } finally {
+                if (
+                    viewerController === controller
+                ) {
+                    viewerController = null;
+                }
+            }
+        }
+
+        /* ==========================================
+           СКАЧИВАНИЕ ИЗОБРАЖЕНИЯ
+           ========================================== */
+
+        function setDownloadState(
+            label,
+            loading = false
+        ) {
+            downloadBtn.textContent = label;
+
+            downloadBtn.disabled = loading;
+
+            downloadBtn.setAttribute(
+                'aria-busy',
+                String(loading)
+            );
+        }
+
+        function cancelDownload() {
+            clearTimeout(downloadStateTimer);
+
+            downloadStateTimer = null;
+
+            downloadController?.abort();
+
+            downloadController = null;
+        }
+
+        function releaseBlobURL(url) {
+            if (!activeBlobURLs.has(url)) return;
+
+            URL.revokeObjectURL(url);
+
+            activeBlobURLs.delete(url);
+        }
+
+        function releaseAllBlobURLs() {
+            for (const url of activeBlobURLs) {
+                URL.revokeObjectURL(url);
+            }
+
+            activeBlobURLs.clear();
+        }
+
+        function getFileName(item, extension) {
+            const name = (
+                item.img_id || 'BING_IMAGE'
+            )
+                .replace(
+                    /[\\/:*?"<>|\u0000-\u001f]/g,
+                    '_'
+                )
+                .trim()
+                .slice(0, 150);
+
+            return `${name || 'BING_IMAGE'}.${extension}`;
+        }
+
+        async function getImageExtension(blob) {
+            if (!blob || blob.size < 12) {
+                return '';
+            }
+
+            const bytes = new Uint8Array(
+                await blob.slice(0, 12).arrayBuffer()
+            );
+
+            // JPEG
+
+            if (
+                bytes[0] === 0xff &&
+                bytes[1] === 0xd8 &&
+                bytes[2] === 0xff
+            ) {
+                return 'jpg';
+            }
+
+            // PNG
+
+            if (
+                bytes[0] === 0x89 &&
+                bytes[1] === 0x50 &&
+                bytes[2] === 0x4e &&
+                bytes[3] === 0x47
+            ) {
+                return 'png';
+            }
+
+            // WebP
+
+            if (
+                bytes[0] === 0x52 &&
+                bytes[1] === 0x49 &&
+                bytes[2] === 0x46 &&
+                bytes[3] === 0x46 &&
+                bytes[8] === 0x57 &&
+                bytes[9] === 0x45 &&
+                bytes[10] === 0x42 &&
+                bytes[11] === 0x50
+            ) {
+                return 'webp';
+            }
+
+            return '';
+        }
+
+        async function downloadImage(item) {
+            if (
+                !item?.url ||
+                downloadController ||
+                !viewer.open
+            ) {
                 return;
             }
-            if (event.target === bigImage && bigImage.naturalWidth) {
-                const box = bigImage.getBoundingClientRect();
-                const scale = Math.min(box.width / bigImage.naturalWidth, box.height / bigImage.naturalHeight);
-                const w = bigImage.naturalWidth * scale;
-                const h = bigImage.naturalHeight * scale;
-                const x = event.clientX - box.left - (box.width - w) / 2;
-                const y = event.clientY - box.top - (box.height - h) / 2;
-                if (x < 0 || y < 0 || x > w || y > h) closeViewer();
-            }
-        });
 
-        viewer.addEventListener('close', () => {
-            ++loadToken;
-            cancelDownload();
-            cancelUhdLoader();
-            releaseBlobURL();
+            clearTimeout(downloadStateTimer);
 
-            document.body.style.overflow = '';
+            cancelPreload();
 
-            bigImage.removeAttribute('src');
-            bigImage.style.opacity = '0';
-
-            currentIndex = -1;
             downloadFallbackItem = null;
+
+            const token = loadToken;
+
+            const controller =
+                new AbortController();
+
+            downloadController = controller;
+
+            setDownloadState(
+                'Загрузка…',
+                true
+            );
+
+            try {
+                const sources = getUhdSources(item);
+
+                let file = null;
+
+                let extension = '';
+
+                for (const source of sources) {
+                    if (
+                        controller.signal.aborted
+                    ) {
+                        throw abortError();
+                    }
+
+                    const attempt =
+                        createAttemptController(
+                            controller.signal,
+                            CONFIG.DOWNLOAD_TIMEOUT
+                        );
+
+                    try {
+                        const response =
+                            await fetch(source, {
+                                signal: attempt.signal,
+
+                                mode: 'cors',
+
+                                credentials: 'omit',
+
+                                referrerPolicy:
+                                    'no-referrer'
+                            });
+
+                        if (!response.ok) {
+                            throw new Error(
+                                `HTTP ${response.status}`
+                            );
+                        }
+
+                        const blob =
+                            await response.blob();
+
+                        const fileExtension =
+                            await getImageExtension(
+                                blob
+                            );
+
+                        if (!fileExtension) {
+                            throw new Error(
+                                'Получен некорректный файл'
+                            );
+                        }
+
+                        if (
+                            controller.signal.aborted
+                        ) {
+                            throw abortError();
+                        }
+
+                        file = blob;
+
+                        extension = fileExtension;
+
+                        item.uhdSrc = source;
+
+                        break;
+                    } catch (error) {
+                        if (
+                            controller.signal.aborted
+                        ) {
+                            throw abortError();
+                        }
+
+                        // Ошибка сервера, CORS или
+                        // таймаут — пробуем другой адрес.
+                    } finally {
+                        attempt.cleanup();
+                    }
+                }
+
+                if (!file) {
+                    throw new Error(
+                        'Прямое скачивание недоступно'
+                    );
+                }
+
+                if (
+                    !isCurrentViewer(token) ||
+                    controller.signal.aborted
+                ) {
+                    return;
+                }
+
+                const blobURL =
+                    URL.createObjectURL(file);
+
+                activeBlobURLs.add(blobURL);
+
+                const link =
+                    document.createElement('a');
+
+                link.href = blobURL;
+
+                link.download = getFileName(
+                    item,
+                    extension
+                );
+
+                document.body.append(link);
+
+                link.click();
+
+                link.remove();
+
+                // Не освобождаем адрес немедленно:
+                // браузеру нужно начать сохранение.
+
+                setTimeout(() => {
+                    releaseBlobURL(blobURL);
+                }, 30000);
+
+                setDownloadState(
+                    'Загрузка начата ✓'
+                );
+
+                downloadStateTimer = setTimeout(
+                    () => {
+                        if (
+                            isCurrentViewer(token) &&
+                            !downloadController
+                        ) {
+                            setDownloadState(
+                                'Скачать UHD'
+                            );
+                        }
+                    },
+                    CONFIG.DOWNLOAD_SUCCESS_TIME
+                );
+            } catch (error) {
+                if (
+                    isAbortError(error) ||
+                    controller.signal.aborted ||
+                    !isCurrentViewer(token)
+                ) {
+                    return;
+                }
+
+                // Bing может разрешать показ через img,
+                // но запрещать чтение файла через fetch.
+
+                downloadFallbackItem = item;
+
+                setDownloadState(
+                    'Открыть оригинал ↗'
+                );
+            } finally {
+                if (
+                    downloadController === controller
+                ) {
+                    downloadController = null;
+
+                    if (
+                        isCurrentViewer(token) &&
+                        downloadBtn.disabled
+                    ) {
+                        setDownloadState(
+                            'Скачать UHD'
+                        );
+                    }
+                }
+            }
+        }
+
+        /* ==========================================
+           ОТКРЫТИЕ И ЗАКРЫТИЕ ПРОСМОТРЩИКА
+           ========================================== */
+
+        function updateNavigation(index) {
+            const activeElement =
+                document.activeElement;
+
+            const isFirst = index <= 0;
+
+            const isLast =
+                index >= galleryItems.length - 1;
+
+            prevBtn.disabled = isFirst;
+
+            nextBtn.disabled = isLast;
+
+            if (
+                activeElement === nextBtn &&
+                isLast
+            ) {
+                const target =
+                    !isFirst ? prevBtn : closeBtn;
+
+                target.focus({
+                    preventScroll: true
+                });
+            }
+
+            if (
+                activeElement === prevBtn &&
+                isFirst
+            ) {
+                const target =
+                    !isLast ? nextBtn : closeBtn;
+
+                target.focus({
+                    preventScroll: true
+                });
+            }
+
+            counter.textContent =
+                `${index + 1} из ${galleryItems.length}`;
+        }
+
+        function openViewer(
+            index,
+            direction = 1
+        ) {
+            const item = galleryItems[index];
+
+            if (!item) return;
+
+            const opening = !viewer.open;
+
+            const token = ++loadToken;
+
+            navigationDirection = direction;
+
+            currentIndex = index;
+
+            cancelDownload();
+
+            cancelPreload();
+
+            viewerController?.abort();
+
+            viewerController = null;
+
+            stopViewerIndicator();
+
+            clearStage();
+
+            downloadFallbackItem = null;
+
+            setViewerStatus();
+
             setDownloadState('Скачать UHD');
 
-            if (previouslyFocused && document.contains(previouslyFocused)) {
-                previouslyFocused.focus();
+            downloadBtn.hidden = !item.url;
+
+            if (opening) {
+                previouslyFocused =
+                    document.activeElement;
+
+                document.documentElement
+                    .classList.add('viewer-open');
+
+                viewer.showModal();
+
+                closeBtn.focus({
+                    preventScroll: true
+                });
             }
-            previouslyFocused = null;
-        });
 
-        document.addEventListener('keydown', event => {
+            updateNavigation(index);
+
+            showThumbnail(
+                item,
+                index,
+                token
+            );
+
+            loadViewerImage(
+                item,
+                index,
+                token
+            );
+        }
+
+        function closeViewer() {
+            if (viewer.open) {
+                viewer.close();
+            }
+        }
+
+        function navigate(direction) {
             if (!viewer.open) return;
-            if (event.key === 'ArrowLeft') navigate(-1);
-            if (event.key === 'ArrowRight') navigate(1);
+
+            const nextIndex =
+                currentIndex + direction;
+
+            if (
+                nextIndex < 0 ||
+                nextIndex >= galleryItems.length
+            ) {
+                return;
+            }
+
+            openViewer(
+                nextIndex,
+                direction
+            );
+        }
+
+        function retryViewerImage() {
+            if (
+                !viewer.open ||
+                currentIndex < 0 ||
+                viewerIsLoading
+            ) {
+                return;
+            }
+
+            const item =
+                galleryItems[currentIndex];
+
+            if (!item) return;
+
+            const token = ++loadToken;
+
+            cancelPreload();
+
+            cancelDownload();
+
+            viewerController?.abort();
+
+            downloadFallbackItem = null;
+
+            setDownloadState('Скачать UHD');
+
+            closeBtn.focus({
+                preventScroll: true
+            });
+
+            loadViewerImage(
+                item,
+                currentIndex,
+                token
+            );
+        }
+
+        /* ==========================================
+           ДЕЛЕГИРОВАНИЕ СОБЫТИЙ ГАЛЕРЕИ
+           ========================================== */
+
+        gallery.addEventListener('click', event => {
+            const card =
+                event.target.closest('.card');
+
+            if (
+                !card ||
+                !gallery.contains(card)
+            ) {
+                return;
+            }
+
+            const index = Number(
+                card.dataset.index
+            );
+
+            if (!Number.isInteger(index)) return;
+
+            // Если миниатюра ранее не загрузилась,
+            // разрешаем повторную попытку.
+
+            if (
+                card.classList.contains('error')
+            ) {
+                loadThumbnail(card);
+            }
+
+            openViewer(index);
         });
 
-        window.addEventListener('pagehide', () => {
-            cancelDownload();
-            cancelUhdLoader();
-            releaseBlobURL();
-        });
+        /* ==========================================
+           КНОПКИ ПРОСМОТРЩИКА
+           ========================================== */
+
+        closeBtn.addEventListener(
+            'click',
+            closeViewer
+        );
+
+        prevBtn.addEventListener(
+            'click',
+            () => navigate(-1)
+        );
+
+        nextBtn.addEventListener(
+            'click',
+            () => navigate(1)
+        );
+
+        retryImageBtn.addEventListener(
+            'click',
+            retryViewerImage
+        );
+
+        downloadBtn.addEventListener(
+            'click',
+            () => {
+                if (
+                    downloadBtn.disabled ||
+                    !viewer.open
+                ) {
+                    return;
+                }
+
+                if (downloadFallbackItem?.url) {
+                    const item =
+                        downloadFallbackItem;
+
+                    const source =
+                        item.uhdSrc || item.url;
+
+                    window.open(
+                        source,
+                        '_blank',
+                        'noopener,noreferrer'
+                    );
+
+                    return;
+                }
+
+                if (currentIndex >= 0) {
+                    downloadImage(
+                        galleryItems[currentIndex]
+                    );
+                }
+            }
+        );
+
+        /* ==========================================
+           КЛАВИАТУРНАЯ НАВИГАЦИЯ
+           ========================================== */
+
+        document.addEventListener(
+            'keydown',
+            event => {
+                if (!viewer.open) return;
+
+                if (
+                    event.altKey ||
+                    event.ctrlKey ||
+                    event.metaKey ||
+                    event.shiftKey ||
+                    event.isComposing
+                ) {
+                    return;
+                }
+
+                if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+
+                    navigate(-1);
+                }
+
+                if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+
+                    navigate(1);
+                }
+
+                // Escape обрабатывает встроенный
+                // механизм элемента dialog.
+            }
+        );
+
+        /* ==========================================
+           СВАЙПЫ НА МОБИЛЬНЫХ УСТРОЙСТВАХ
+           ========================================== */
+
+        let touchStartX = 0;
+
+        let touchStartY = 0;
+
+        let touchIdentifier = null;
+
+        let swipeActive = false;
+
+        let suppressClickUntil = 0;
+
+        function resetSwipe() {
+            swipeActive = false;
+
+            touchIdentifier = null;
+
+            touchStartX = 0;
+
+            touchStartY = 0;
+        }
+
+        function isPageZoomed() {
+            return (
+                window.visualViewport?.scale > 1.02
+            );
+        }
+
+        viewer.addEventListener(
+            'touchstart',
+            event => {
+                resetSwipe();
+
+                if (
+                    event.touches.length !== 1 ||
+                    event.target.closest('button') ||
+                    isPageZoomed()
+                ) {
+                    return;
+                }
+
+                const touch = event.touches[0];
+
+                swipeActive = true;
+
+                touchIdentifier = touch.identifier;
+
+                touchStartX = touch.clientX;
+
+                touchStartY = touch.clientY;
+            },
+            { passive: true }
+        );
+
+        viewer.addEventListener(
+            'touchmove',
+            event => {
+                if (
+                    event.touches.length !== 1 ||
+                    isPageZoomed()
+                ) {
+                    resetSwipe();
+                }
+            },
+            { passive: true }
+        );
+
+        viewer.addEventListener(
+            'touchcancel',
+            resetSwipe,
+            { passive: true }
+        );
+
+        viewer.addEventListener(
+            'touchend',
+            event => {
+                if (!swipeActive) return;
+
+                if (
+                    !viewer.open ||
+                    event.touches.length !== 0 ||
+                    !event.changedTouches.length ||
+                    isPageZoomed()
+                ) {
+                    resetSwipe();
+
+                    return;
+                }
+
+                const touch = Array.from(
+                    event.changedTouches
+                ).find(
+                    candidate =>
+                        candidate.identifier ===
+                        touchIdentifier
+                );
+
+                if (!touch) {
+                    resetSwipe();
+
+                    return;
+                }
+
+                const deltaX =
+                    touch.clientX - touchStartX;
+
+                const deltaY =
+                    touch.clientY - touchStartY;
+
+                resetSwipe();
+
+                const horizontalThreshold =
+                    Math.max(
+                        50,
+                        viewer.clientWidth * 0.08
+                    );
+
+                // Переключение изображений
+
+                if (
+                    Math.abs(deltaX) >
+                        horizontalThreshold &&
+
+                    Math.abs(deltaX) >
+                        Math.abs(deltaY) * 1.5
+                ) {
+                    suppressClickUntil =
+                        performance.now() + 400;
+
+                    navigate(
+                        deltaX < 0 ? 1 : -1
+                    );
+
+                    return;
+                }
+
+                // Свайп вниз для закрытия
+
+                if (
+                    deltaY > 100 &&
+                    Math.abs(deltaY) >
+                        Math.abs(deltaX) * 1.5
+                ) {
+                    suppressClickUntil =
+                        performance.now() + 400;
+
+                    closeViewer();
+                }
+            },
+            { passive: true }
+        );
+
+        /* ==========================================
+           ЗАКРЫТИЕ ПРИ НАЖАТИИ ВНЕ ФОТОГРАФИИ
+           ========================================== */
+
+        viewer.addEventListener(
+            'click',
+            event => {
+                if (
+                    performance.now() <
+                    suppressClickUntil
+                ) {
+                    return;
+                }
+
+                if (event.target.closest('button')) {
+                    return;
+                }
+
+                if (isPageZoomed()) return;
+
+                if (event.target === viewer) {
+                    closeViewer();
+
+                    return;
+                }
+
+                if (
+                    !imageStage.contains(
+                        event.target
+                    )
+                ) {
+                    return;
+                }
+
+                const img = activeDisplayImage;
+
+                if (
+                    !img ||
+                    !img.naturalWidth ||
+                    !img.naturalHeight
+                ) {
+                    return;
+                }
+
+                const box =
+                    img.getBoundingClientRect();
+
+                const scale = Math.min(
+                    box.width / img.naturalWidth,
+                    box.height / img.naturalHeight
+                );
+
+                const width =
+                    img.naturalWidth * scale;
+
+                const height =
+                    img.naturalHeight * scale;
+
+                const x =
+                    event.clientX -
+                    box.left -
+                    (box.width - width) / 2;
+
+                const y =
+                    event.clientY -
+                    box.top -
+                    (box.height - height) / 2;
+
+                if (
+                    x < 0 ||
+                    y < 0 ||
+                    x > width ||
+                    y > height
+                ) {
+                    closeViewer();
+                }
+            }
+        );
+
+        /* ==========================================
+           ОЧИСТКА ПОСЛЕ ЗАКРЫТИЯ ПРОСМОТРЩИКА
+           ========================================== */
+
+        viewer.addEventListener(
+            'close',
+            () => {
+                // Защита от отложенного события close,
+                // если dialog уже был открыт повторно.
+
+                if (viewer.open) return;
+
+                ++loadToken;
+
+                cancelDownload();
+
+                cancelPreload();
+
+                viewerController?.abort();
+
+                viewerController = null;
+
+                stopViewerIndicator();
+
+                clearStage();
+
+                resetSwipe();
+
+                document.documentElement
+                    .classList.remove('viewer-open');
+
+                currentIndex = -1;
+
+                downloadFallbackItem = null;
+
+                setDownloadState('Скачать UHD');
+
+                setViewerStatus();
+
+                counter.textContent = '';
+
+                if (
+                    previouslyFocused &&
+                    previouslyFocused.isConnected &&
+                    typeof previouslyFocused.focus ===
+                        'function'
+                ) {
+                    previouslyFocused.focus({
+                        preventScroll: true
+                    });
+                }
+
+                previouslyFocused = null;
+            }
+        );
+
+        /* ==========================================
+           ВОЗВРАТ НАВЕРХ
+           ========================================== */
+
+        let scrollFramePending = false;
+
+        function updateScrollTopButton() {
+            const visible =
+                window.scrollY >
+                window.innerHeight * 2;
+
+            scrollTopBtn.classList.toggle(
+                'visible',
+                visible
+            );
+
+            scrollTopBtn.tabIndex =
+                visible ? 0 : -1;
+
+            scrollTopBtn.setAttribute(
+                'aria-hidden',
+                String(!visible)
+            );
+        }
+
+        window.addEventListener(
+            'scroll',
+            () => {
+                if (scrollFramePending) return;
+
+                scrollFramePending = true;
+
+                requestAnimationFrame(() => {
+                    updateScrollTopButton();
+
+                    scrollFramePending = false;
+                });
+            },
+            { passive: true }
+        );
+
+        window.addEventListener(
+            'resize',
+            updateScrollTopButton,
+            { passive: true }
+        );
+
+        scrollTopBtn.addEventListener(
+            'click',
+            () => {
+                window.scrollTo({
+                    top: 0,
+
+                    behavior:
+                        reducedMotion.matches
+                            ? 'auto'
+                            : 'smooth'
+                });
+            }
+        );
+
+        /* ==========================================
+           УПРАВЛЕНИЕ ФОНОВЫМИ ЗАГРУЗКАМИ
+           ========================================== */
+
+        document.addEventListener(
+            'visibilitychange',
+            () => {
+                if (document.hidden) {
+                    cancelPreload();
+                }
+            }
+        );
+
+        window.addEventListener(
+            'pagehide',
+            () => {
+                cancelPreload();
+
+                cancelDownload();
+
+                viewerController?.abort();
+
+                viewerController = null;
+
+                if (viewer.open) {
+                    ++loadToken;
+                }
+
+                releaseAllBlobURLs();
+            }
+        );
+
+        window.addEventListener(
+            'pageshow',
+            event => {
+                if (!event.persisted) return;
+
+                updateScrollTopButton();
+
+                if (
+                    viewer.open &&
+                    currentIndex >= 0
+                ) {
+                    openViewer(
+                        currentIndex,
+                        navigationDirection
+                    );
+                }
+            }
+        );
+
+        /* ==========================================
+           ЗАПУСК ПРИЛОЖЕНИЯ
+           ========================================== */
+
+        updateScrollTopButton();
 
         loadGallery();
+
     </script>
+
 </body>
 </html>
+```
+
+---
