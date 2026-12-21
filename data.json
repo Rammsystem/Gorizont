@@ -1,9 +1,15 @@
 {
+  "Campeche": {
+    "sort_key": "20261221_Campeche",
+    "img_id": "Campeche",
+    "url": "https://www.bing.com/th/id/OHR.Campeche_PT-BR4864958412_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.Campeche_PT-BR4864958412_1920x1080.jpg"
+  },
   "KunmingSolstice": {
     "sort_key": "20261220_KunmingSolstice",
     "img_id": "KunmingSolstice",
-    "url": "https://www.bing.com/th/id/OHR.KunmingSolstice_JA-JP6531087765_UHD.jpg",
-    "preview": "https://www.bing.com/th/id/OHR.KunmingSolstice_JA-JP6531087765_1920x1080.jpg"
+    "url": "https://www.bing.com/th/id/OHR.KunmingSolstice_EN-GB2331509568_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.KunmingSolstice_EN-GB2331509568_1920x1080.jpg"
   },
   "Hamnoy": {
     "sort_key": "20261219_Hamnoy",
@@ -116,8 +122,8 @@
   "BlueDanube": {
     "sort_key": "20261205_BlueDanube",
     "img_id": "BlueDanube",
-    "url": "https://www.bing.com/th/id/OHR.BlueDanube_EN-GB6153173745_UHD.jpg",
-    "preview": "https://www.bing.com/th/id/OHR.BlueDanube_EN-GB6153173745_1920x1080.jpg"
+    "url": "https://www.bing.com/th/id/OHR.BlueDanube_EN-US7561156212_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.BlueDanube_EN-US7561156212_1920x1080.jpg"
   },
   "SanibelMangroves": {
     "sort_key": "20261204_SanibelMangroves",
