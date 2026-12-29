@@ -63,7 +63,20 @@ def fetch_json_with_retry(params: dict, max_retries: int = 3) -> dict:
 
 
 def normalize_url(url: str) -> str:
-    return (url or "").replace("/th?id=", "/th/id/")
+    if not url:
+        return ""
+    parts = urllib.parse.urlsplit(url)
+    if parts.path.endswith("/th"):
+        query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+        image_id = next((value for key, value in query if key == "id"), None)
+        if image_id is not None:
+            remaining = [(key, value) for key, value in query if key != "id"]
+            return urllib.parse.urlunsplit((
+                parts.scheme, parts.netloc,
+                parts.path + "/id/" + urllib.parse.quote(image_id, safe=""),
+                urllib.parse.urlencode(remaining), parts.fragment,
+            ))
+    return url
 
 
 def get_image_id(urlbase: str, start_date: str) -> str:
@@ -105,10 +118,16 @@ def fetch_market(market: str) -> tuple[str, list[dict]]:
     seen = set()
     for page_idx in (0, 7):
         params = {"format": "js", "idx": page_idx, "n": 8, "mkt": market}
-        payload = fetch_json_with_retry(params)
-        page = payload.get("images", [])
-        if not isinstance(page, list):
-            raise ValueError("Поле images имеет неправильный формат")
+        try:
+            payload = fetch_json_with_retry(params)
+            page = payload.get("images", [])
+            if not isinstance(page, list):
+                raise ValueError("Поле images имеет неправильный формат")
+        except (ValueError, OSError, urllib.error.URLError) as error:
+            if not images:
+                raise
+            print(f"Ошибка страницы {page_idx} для {market}: {error}", file=sys.stderr)
+            continue
         for img in page:
             if isinstance(img, dict):
                 key = (img.get("urlbase"), img.get("startdate"))
@@ -126,9 +145,9 @@ def write_database(data: dict) -> None:
             mode="w", encoding="utf-8", dir=DATA_FILE.parent,
             prefix=f"{DATA_FILE.name}.", suffix=".tmp", delete=False,
         ) as tmp:
+            temporary_path = Path(tmp.name)
             json.dump(data, tmp, ensure_ascii=False, indent=2)
             tmp.write("\n")
-            temporary_path = Path(tmp.name)
         os.replace(temporary_path, DATA_FILE)
     except OSError as error:
         if temporary_path and temporary_path.exists():

@@ -204,15 +204,6 @@
             display: none !important;
         }
 
-        .visually-hidden {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
-        }
-
         /* ==========================================
            ЗАГОЛОВОК
            ========================================== */
@@ -1851,6 +1842,11 @@
 
                 card.classList.remove('error');
 
+                card.setAttribute(
+                    'aria-label',
+                    `Открыть изображение ${index + 1}`
+                );
+
                 card.replaceChildren(img);
 
                 card.dataset.loaded = 'true';
@@ -2138,8 +2134,6 @@
 
                 validItems.push({
                     img_id: imgId,
-
-                    sort_key: sortKey,
 
                     date,
 
@@ -2602,6 +2596,15 @@
                     activeDisplayImage === img
                 ) {
                     activeDisplayImage = img;
+                    if (
+                        !viewerIsLoading &&
+                        viewerStatus.textContent === 'Ошибка загрузки'
+                    ) {
+                        setViewerStatus(
+                            'Доступно только превью',
+                            { retry: true }
+                        );
+                    }
                 }
             };
 
