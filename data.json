@@ -1,4 +1,16 @@
 {
+  "LondonNYE": {
+    "sort_key": "20261230_LondonNYE",
+    "img_id": "LondonNYE",
+    "url": "https://www.bing.com/th/id/OHR.LondonNYE_DE-DE7304061780_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.LondonNYE_DE-DE7304061780_1920x1080.jpg"
+  },
+  "CapodannoTorino": {
+    "sort_key": "20261230_CapodannoTorino",
+    "img_id": "CapodannoTorino",
+    "url": "https://www.bing.com/th/id/OHR.CapodannoTorino_IT-IT1367942406_UHD.jpg",
+    "preview": "https://www.bing.com/th/id/OHR.CapodannoTorino_IT-IT1367942406_1920x1080.jpg"
+  },
   "CastleCalascio": {
     "sort_key": "20261229_CastleCalascio",
     "img_id": "CastleCalascio",
